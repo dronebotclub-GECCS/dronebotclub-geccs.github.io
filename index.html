@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Drone Bot Club | Donation Campaign</title>
+<meta name="description" content="Support Drone Bot Club in building the future of autonomous drone systems.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#donate">Skip to the donation form</a>
+
+<header class="site-header">
+  <a class="brand" href="#top"><span class="logo"><img src="assets/logo.png" alt="Drone Bot Club logo"></span><span>Drone Bot Club</span></a>
+  <nav aria-label="Main">
+    <a href="#tiers">Support</a><a href="#pay">Pay by UPI</a><a href="#donate">Details form</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Support our campaign</h1>
+      <p class="goal">Building the future of autonomous drone systems</p>
+      <p class="lead">Support our vision of developing next-generation autonomous drone technology. Your contribution will help us innovate, build and advance the future of intelligent aerial systems.</p>
+      <div class="actions">
+        <a class="btn" href="#tiers">Choose how to support</a>
+        <a class="btn ghost" href="#pay">Scan and pay</a>
+      </div>
+    </div>
+    <div class="emblem"><span class="ring r1"></span><span class="ring r2"></span><span class="pulse"></span><span class="core"><img src="assets/logo.png" width="1500" height="1500" alt=""></span></div>
+  </section>
+
+  <section id="tiers">
+    <h2>Support tiers</h2>
+    <p class="sub">Pick the tier that matches what you plan to give, then enter your amount in the form. The club confirms each contribution by hand.</p>
+    <div class="tiers">
+      <article class="tier bronze"><h3>Bronze</h3><p class="amt">&lt;₹2K</p><ul><li>Certificate of Gratitude</li></ul><button type="button" class="pick" data-level="Bronze" aria-pressed="false">Choose Bronze</button></article>
+      <article class="tier silver"><h3>Silver</h3><p class="amt">&gt;₹3K</p><ul><li>Certificate of Gratitude</li><li>Shout out on social media</li></ul><button type="button" class="pick" data-level="Silver" aria-pressed="false">Choose Silver</button></article>
+      <article class="tier gold"><h3>Gold</h3><p class="amt">&gt;₹5K</p><ul><li>Certificate of Gratitude</li><li>Shout out on social media</li><li>Brand endorsement on team flex</li></ul><button type="button" class="pick" data-level="Gold" aria-pressed="false">Choose Gold</button></article>
+      <article class="tier platinum"><h3>Platinum</h3><p class="amt">&gt;₹10K</p><ul><li>Certificate of Gratitude</li><li>Shout out on social media</li><li>Brand endorsement on team flex</li><li>Name/logo on our drone</li></ul><button type="button" class="pick" data-level="Platinum" aria-pressed="false">Choose Platinum</button></article>
+      <article class="tier diamond"><h3>Diamond</h3><p class="amt">&gt;₹15K</p><ul><li>All Platinum benefits</li></ul><button type="button" class="pick" data-level="Diamond" aria-pressed="false">Choose Diamond</button></article>
+    </div>
+    <div class="tiers wide">
+      <article class="tier any"><h3>Any Amount / Community Support</h3><p>Give what you can. Every contribution counts.</p><button type="button" class="pick" data-level="Any Amount" aria-pressed="false">Choose Any Amount</button></article>
+      <article class="tier sponsor"><h3>Sponsor</h3><p>For companies and organisations that want to sponsor Drone Bot Club. Pay by UPI and choose Sponsor in the form, or email us first to talk it through.</p><button type="button" class="pick" data-level="Sponsor" aria-pressed="false">Choose Sponsor</button><a class="link" href="mailto:dronebotclub@geca.ac.in?subject=Sponsorship%20enquiry">Email us about sponsorship</a></article>
+    </div>
+  </section>
+
+  <section id="pay" class="pay">
+    <div class="qr-card">
+      <img src="assets/upi-qr.png" width="541" height="541" alt="UPI payment QR code for Drone Bot Club donations">
+    </div>
+    <div>
+      <h2>Pay by UPI</h2>
+      <p class="sub">Choose one of two ways to pay.</p>
+      <div class="methods">
+        <div class="method"><h3>Option 1: Scan the QR</h3><p>Open any UPI app on your phone and scan the QR code.</p></div>
+        <div class="method"><h3>Option 2: Pay with your UPI app</h3><p>On a phone, tap the button to open your UPI app. On a computer, scan the QR instead.</p><a class="btn pay-btn" href="upi://pay?pa=9421736998@kotakbank&amp;pn=HRUSHIKESH%20VIJAY%20JADHAV&amp;cu=INR&amp;tn=Donation%20to%20Drone%20Bot%20Club">Pay with UPI app</a></div>
+      </div>
+      <h3 class="either">Either way</h3>
+      <ol class="steps">
+        <li>Check the recipient name shown in your UPI app before you confirm.</li>
+        <li>Enter your amount and complete the payment.</li>
+        <li>Fill in the form below with the same amount you paid. Add your UPI reference number and a payment screenshot if you have them.</li>
+      </ol>
+      <p class="note">The club confirms each contribution by hand after review. Submitting the form does not make a payment.</p>
+    </div>
+  </section>
+
+  <section id="donate">
+    <h2>Tell us about your contribution</h2>
+    <p class="sub">Complete this after you pay so we can acknowledge and verify it. Fields marked * are required.</p>
+    <form id="form">
+      <div class="grid">
+        <label>Name *<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Support level *
+          <select name="level" id="level" required>
+            <option value="">Select a level</option>
+            <option value="Bronze">Bronze</option>
+            <option value="Silver">Silver</option>
+            <option value="Gold">Gold</option>
+            <option value="Platinum">Platinum</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Any Amount">Any Amount / Community Support</option>
+            <option value="Sponsor">Sponsor</option>
+          </select>
+        </label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="120"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+\-\s()]{7,20}" title="7 to 20 digits. You may use +, spaces, - and brackets."></label>
+        <label>Amount paid (INR) *<input type="number" name="amount" min="1" max="1000000" step="any" inputmode="decimal" required></label>
+        <label>UPI transaction / reference number<input name="upiRef" maxlength="40" autocomplete="off"></label>
+      </div>
+      <p class="hint">Give at least one contact method: an email or a phone number.</p>
+      <label>Payment proof <small>(optional, JPG, PNG, WebP or PDF, up to 4 MB)</small>
+        <input type="file" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf">
+      </label>
+      <label>Note <small>(optional)</small><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="consent" required><span>I agree that Drone Bot Club may use these details to acknowledge and verify my contribution. *</span></label>
+      <button class="btn" type="submit" id="submit">Send contribution details</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="impact">
+    <h2>What your support helps build</h2>
+    <div class="cards">
+      <article><h3>Develop</h3><p>Next-generation autonomous drone technology.</p></article>
+      <article><h3>Build</h3><p>Intelligent aerial systems, made by our club.</p></article>
+      <article><h3>Advance</h3><p>The future of autonomous drone systems.</p></article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact us</h2>
+    <p><a href="mailto:dronebotclub@geca.ac.in">dronebotclub@geca.ac.in</a></p>
+    <p><a href="https://www.instagram.com/drone_bot_club_geccs/" target="_blank" rel="noopener">Instagram: @drone_bot_club_geccs</a></p>
+  </section>
+</main>
+
+<footer>&copy; Drone Bot Club</footer>
+<script src="script.js"></script>
+</body>
+</html>
