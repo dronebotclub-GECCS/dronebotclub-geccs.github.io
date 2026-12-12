@@ -1,6 +1,6 @@
 // ---- Drone Bot Club site script ----
 // FORM_ENDPOINT: paste the Google Apps Script Web App URL here (see README.md). Leave empty until configured.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwMeeXNIX4Lc4WAnnkrN1YxmGzN6xvYv83BANtL22R5c-BKi3A9YrddFXv_lXC68Kqd/exec";
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 
