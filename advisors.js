@@ -15,7 +15,7 @@
 
   The order here is the order on the website. If the list is empty, the section is hidden.
 */
-const FACULTY ADVISORS = [
+const ADVISORS = [
   { name: "Dr Sunil Hirekhan", role: "Faculty Advisor", phone: "+91 99708 84849" },
   { name: "Prachi Bhagat", role: "Faculty Advisor", phone: "+91 77983 53599" },
 ];
