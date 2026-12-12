@@ -27,5 +27,5 @@ const GALLERY = [
 { file: "drone-ready-on-ground.jpg", caption: "Our drone on the ground" },
 { file: "drone-in-the-field.jpg", caption: "Drone in the field" },
 { file: "drone-in-flight-2.jpg", caption: "Drone in flight" },
-{ file: "drone-in-flight-1.jpg", caption: "Drone in flight" },
+{ file: "drone-in-flight-1.jpg", caption: "Drone in flight" }
 ];
