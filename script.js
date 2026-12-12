@@ -1,106 +1,296 @@
-// ====== SETUP: paste your Google Apps Script Web App URL (ends in /exec) between the quotes. See README.md ======
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby998CzpgFi7tEk45aspfqHxDqcgKpA9NUzq_Tt0V7J7UfM1cgmzXqnDpcB3JAuS78V/exec";
-// ==========================================================================================================
-
+// ---- Drone Bot Club site script ----
+// FORM_ENDPOINT: paste the Google Apps Script Web App URL here (see README.md). Leave empty until configured.
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzI2-CLVGyUHK164Mb5fhD_UGwnXmb34kbVlrXNsNNmzHqK1DCqieseXQiGwEzi4o6f/exec";
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
-const FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 
-const form = document.getElementById("form");
-const statusEl = document.getElementById("status");
-const submitBtn = document.getElementById("submit");
-const level = form.elements.level;
-const email = form.elements.email;
-const phone = form.elements.phone;
-const proof = form.elements.proof;
-const tiers = document.querySelectorAll(".pick");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-function setStatus(msg, type) {
-  statusEl.textContent = msg;
-  statusEl.className = type || "";
+// Header gets a solid look after scrolling
+(function () {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = function () { header.classList.toggle("scrolled", window.scrollY > 20); };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+})();
+
+// Scroll reveal, process line, count-up
+(function () {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll("[data-process]").forEach(function (p) { p.style.setProperty("--progress", 1); p.classList.add("on"); });
+    return;
+  }
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("in");
+      if (el.hasAttribute("data-process")) {
+        el.classList.add("on");
+        el.style.setProperty("--progress", 1);
+      }
+      el.querySelectorAll("[data-count]").forEach(countUp);
+      if (el.hasAttribute("aria-label") && el.querySelector("[data-count]")) {/* handled above */}
+      io.unobserve(el);
+    });
+  }, { threshold: 0.2 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+
+function countUp(node) {
+  const target = Number(node.dataset.count);
+  if (reducedMotion || !Number.isFinite(target)) return;
+  const start = performance.now();
+  const duration = 1100;
+  (function tick(now) {
+    const t = Math.min(1, (now - start) / duration);
+    node.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+    if (t < 1) requestAnimationFrame(tick);
+  })(start);
 }
 
-function isConfigured() {
-  return /^https:\/\/script\.google\.com\/.+\/exec$/.test(APPS_SCRIPT_URL);
+// Pointer-responsive tilt on round cards (desktop only)
+(function () {
+  if (reducedMotion || !finePointer) return;
+  document.querySelectorAll(".round, .tier").forEach(function (card) {
+    let frame = 0;
+    card.addEventListener("pointermove", function (event) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--tilt-x", (x * 14).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", (y * -14).toFixed(2) + "deg");
+      });
+    }, { passive: true });
+    card.addEventListener("pointerleave", function () {
+      if (frame) cancelAnimationFrame(frame);
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    }, { passive: true });
+  });
+})();
+
+function setStatus(form, message, kind) {
+  const status = form.querySelector(".form-status");
+  if (!status) return;
+  status.textContent = message;
+  status.dataset.kind = kind || "info";
 }
 
-function markTier() {
-  tiers.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.level === level.value)));
-}
-
-tiers.forEach(t => t.addEventListener("click", () => {
-  level.value = t.dataset.level;
-  markTier();
-  document.getElementById("pay").scrollIntoView({ behavior: "smooth" });
-}));
-level.addEventListener("change", markTier);
-
-function checkContact() {
-  const missing = !email.value.trim() && !phone.value.trim();
-  email.setCustomValidity(missing ? "Enter an email or a phone number." : "");
-}
-email.addEventListener("input", checkContact);
-phone.addEventListener("input", checkContact);
-
-proof.addEventListener("change", () => {
-  const f = proof.files[0];
-  let msg = "";
-  if (f && !FILE_TYPES.includes(f.type)) msg = "Upload a JPG, PNG or WebP image, or a PDF.";
-  else if (f && f.size > MAX_FILE_BYTES) msg = "The file is larger than 4 MB. Choose a smaller file.";
-  proof.setCustomValidity(msg);
-  if (msg) proof.reportValidity();
-});
-
-function toBase64(file) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result).split(",")[1]);
-    r.onerror = () => reject(new Error("Could not read the file."));
-    r.readAsDataURL(file);
+function fileAsBase64(file) {
+  return new Promise(function (resolve, reject) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      const result = String(reader.result || "");
+      resolve(result.substring(result.indexOf(",") + 1));
+    };
+    reader.onerror = function () {
+      reject(new Error("The file could not be read."));
+    };
+    reader.readAsDataURL(file);
   });
 }
 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  checkContact();
-  if (!form.reportValidity()) return;
-
-  if (!isConfigured()) {
-    setStatus("This form is not connected to the club's Google Sheet yet, so nothing was saved. The site owner needs to add the Apps Script URL in script.js (see README).", "warn");
-    return;
-  }
-
-  const fd = new FormData(form);
-  const payload = {
-    name: fd.get("name").trim(),
-    level: fd.get("level"),
-    email: fd.get("email").trim(),
-    phone: fd.get("phone").trim(),
-    amount: Number(fd.get("amount")),
-    upiRef: fd.get("upiRef").trim(),
-    note: fd.get("note").trim(),
-    website: fd.get("website"),
-    consent: form.elements.consent.checked
-  };
-
-  submitBtn.disabled = true;
-  setStatus("Sending your details...");
-  try {
-    const f = proof.files[0];
-    if (f) payload.file = { name: f.name, type: f.type, data: await toBase64(f) };
-    // text/plain avoids a CORS preflight, which Apps Script web apps do not answer.
-    const res = await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    const out = await res.json();
-    if (!out.ok) throw new Error(out.error || "The submission was rejected.");
-    form.reset();
-    markTier();
-    setStatus("Thank you. We have received your contribution details for review. Payment confirmation may require manual verification by the club.", "ok");
-  } catch (err) {
-    setStatus("We could not send your details: " + (err.message || "unknown error") + ". Try again, or email dronebotclub@geca.ac.in.", "err");
-  } finally {
-    submitBtn.disabled = false;
-  }
+document.querySelectorAll("[data-level]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const level = document.querySelector('[name="supportLevel"]');
+    if (level) level.value = button.dataset.level;
+    const giveSection = document.getElementById("give");
+    if (giveSection) giveSection.scrollIntoView({ behavior: "smooth" });
+    window.setTimeout(function () {
+      const amount = document.querySelector('[name="amount"]');
+      if (amount) amount.focus();
+    }, 400);
+  });
 });
+
+document.querySelectorAll("form[data-form-type]").forEach(function (form) {
+  const fileInput = form.querySelector('input[type="file"]');
+  const fileName = form.querySelector("#file-name, [data-file-name]");
+
+  if (fileInput) {
+    fileInput.addEventListener("change", function () {
+      const file = fileInput.files && fileInput.files[0];
+      if (fileName) fileName.textContent = file ? file.name : "Choose a screenshot or PDF";
+      if (file && file.size > MAX_FILE_BYTES) {
+        fileInput.value = "";
+        if (fileName) fileName.textContent = "Choose a screenshot or PDF";
+        setStatus(form, "The proof file is over 4 MB. Please choose a smaller file.", "error");
+      } else if (file) {
+        setStatus(form, "", "info");
+      }
+    });
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    setStatus(form, "", "info");
+
+    if (!FORM_ENDPOINT) {
+      setStatus(form, "This form is a preview. Connect the admin-owned Google Sheet endpoint before collecting responses; see README.md.", "info");
+      return;
+    }
+
+    const formData = new FormData(form);
+    const formType = form.dataset.formType;
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const consent = formData.get("consent") === "on";
+    const website = String(formData.get("website") || "");
+    const amount = Number(formData.get("amount"));
+    const supportLevel = String(formData.get("supportLevel") || "");
+    const proofFile = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+    if (!name || !consent) {
+      setStatus(form, "Please complete the required fields and consent checkbox.", "error");
+      return;
+    }
+    if (!email && !phone) {
+      setStatus(form, "Please add an email address or phone number so the team can reply.", "error");
+      return;
+    }
+    if (formType === "donation" && (!supportLevel || !Number.isFinite(amount) || amount <= 0)) {
+      setStatus(form, "Please select a support level and enter a valid amount.", "error");
+      return;
+    }
+    if (proofFile && proofFile.size > MAX_FILE_BYTES) {
+      setStatus(form, "The proof file is over 4 MB. Please choose a smaller file.", "error");
+      return;
+    }
+    if (proofFile && !ALLOWED_FILE_TYPES.includes(proofFile.type)) {
+      setStatus(form, "Please upload a JPG, PNG, WebP, or PDF proof file.", "error");
+      return;
+    }
+    if (website) {
+      setStatus(form, "Thank you. Your details were received.", "success");
+      return;
+    }
+
+    const button = form.querySelector('[type="submit"]');
+    const originalButton = button ? button.innerHTML : "";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Sending…";
+    }
+
+    try {
+      const proof = proofFile ? {
+        data: await fileAsBase64(proofFile),
+        fileName: proofFile.name,
+        mimeType: proofFile.type,
+        size: proofFile.size
+      } : null;
+      const payload = {
+        formType: formType,
+        name: name,
+        organization: String(formData.get("organization") || "").trim(),
+        email: email,
+        phone: phone,
+        interest: String(formData.get("interest") || ""),
+        supportLevel: supportLevel,
+        amount: formType === "donation" ? amount : "",
+        upiReference: String(formData.get("upiReference") || "").trim(),
+        message: String(formData.get("message") || "").trim(),
+        consent: consent,
+        website: website,
+        proof: proof
+      };
+
+      await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload)
+      });
+      form.reset();
+      if (fileName) fileName.textContent = "Choose a screenshot or PDF";
+      setStatus(form, "Your details were sent for review. The team will follow up with you.", "success");
+    } catch (error) {
+      setStatus(form, "We could not send this form. Please try again or contact dronebotclub@geca.ac.in.", "error");
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = originalButton;
+      }
+    }
+  });
+});
+
+// Payment method tabs, copy UPI ID, and UPI-app link
+(function () {
+  const root = document.querySelector("[data-pay]");
+  if (!root) return;
+  const tabs = root.querySelectorAll("[data-tab]");
+  function show(name) {
+    tabs.forEach(function (t) {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      const pane = document.getElementById(t.getAttribute("aria-controls"));
+      if (pane) pane.hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t.dataset.tab); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); show(next.dataset.tab);
+    });
+  });
+  show("qr");
+
+  const status = root.querySelector("[data-copy-status]");
+  root.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const text = btn.dataset.copy;
+      const done = function (ok) { if (status) status.textContent = ok ? "UPI ID copied." : "Could not copy. Please select and copy the ID manually."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done(ok);
+      }
+    });
+  });
+
+  // add the amount from the form to the UPI app link, when entered
+  const link = root.querySelector("[data-upi-link]");
+  const amount = document.querySelector('[name="amount"]');
+  if (link && amount) {
+    const base = link.getAttribute("href");
+    amount.addEventListener("input", function () {
+      const v = Number(amount.value);
+      link.setAttribute("href", Number.isFinite(v) && v > 0 ? base + "&am=" + v.toFixed(2) : base);
+    });
+  }
+})();
+
+// Member login: UI only for now. Nothing is stored or sent.
+(function () {
+  const form = document.querySelector("[data-member-login]");
+  if (!form) return;
+  const status = form.querySelector(".form-status");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const id = form.elements.memberId.value.trim();
+    const pw = form.elements.password.value;
+    if (!id || !pw) {
+      status.dataset.kind = "error";
+      status.textContent = "Please enter your member email or ID and your password.";
+      return;
+    }
+    form.elements.password.value = "";
+    status.dataset.kind = "info";
+    status.textContent = "Member login is not active yet. The club will enable it soon.";
+  });
+})();

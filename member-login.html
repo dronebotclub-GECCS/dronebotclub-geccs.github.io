@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Login for active Drone Bot Club members.">
+  <title>Member login | Drone Bot Club</title>
+  <link rel="icon" href="assets/drone-bot-club-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Drone Bot Club home">
+      <span class="brand-mark"><img src="assets/drone-bot-club-logo.png" alt=""></span>
+      <span class="brand-copy"><strong>DRONE BOT CLUB</strong><small>GECCS · STUDENT DRIVEN CLUB</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Website pages">
+      <a class="page-button" href="members.html">Members</a>
+      <a class="page-button" href="sponsors.html">Sponsors</a>
+      <a class="page-button" href="donation.html">Donation</a>
+      <a class="page-button" href="partnership.html">Partnership</a>
+    </nav>
+    <a class="nav-cta" href="member-login.html" aria-current="page">Member login <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main id="main">
+    <section class="login-wrap shell">
+      <div class="login-copy reveal">
+        <div class="logo-stage mini"><div class="logo-coin"><img src="assets/drone-bot-club-logo.png" alt="Official Drone Bot Club logo" width="500" height="500"></div></div>
+        <p class="eyebrow" style="margin-top:28px">Active club members</p>
+        <h1>Member <span>login.</span></h1>
+        <p class="hero-lead">A login area for active Drone Bot Club members. Not a member yet? <a href="index.html#contact" style="color:var(--accent);border-bottom:1px solid currentColor">Get in touch with the club</a>.</p>
+      </div>
+      <form class="inquiry-form login-form reveal" data-member-login novalidate style="--d:.1s">
+        <h3>Sign in</h3>
+        <label class="field"><span>Member email or ID <b aria-hidden="true">*</b></span><input type="text" name="memberId" autocomplete="username" maxlength="160" required></label>
+        <label class="field"><span>Password <b aria-hidden="true">*</b></span><input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+        <button class="button button-primary submit-button" type="submit">Login <span aria-hidden="true">→</span></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Member login is not active yet. Nothing you type here is saved or sent anywhere.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-brand"><img src="assets/drone-bot-club-logo.png" alt=""><div><strong>DRONE BOT CLUB</strong><small>Government College of Engineering, Aurangabad, Chh. Sambhajinagar</small></div></div>
+    <div class="footer-links"><a href="mailto:dronebotclub@geca.ac.in">dronebotclub@geca.ac.in</a><a href="https://www.instagram.com/drone_bot_club_geccs/" target="_blank" rel="noopener">@drone_bot_club_geccs ↗</a></div>
+    <p class="footer-bottom">© Drone Bot Club · Official website</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
