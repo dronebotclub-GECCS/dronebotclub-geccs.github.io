@@ -18,14 +18,17 @@
 const GALLERY = [
 { file: "poster-logixair-manufacturing-partner.jpg", caption: "LogixAir: Manufacturing Partner" },
 { file: "poster-eionic-official-sponsor.jpg", caption: "Eionic: Official Sponsor" },
-{ file: "poster-donate-now.jpg", caption: "Donate now" },
 { file: "poster-call-for-sponsors.jpg", caption: "Call for sponsors" },
-{ file: "nidar-drone-hall.jpg", caption: "Our drone at NIDAR" },
-{ file: "nidar-drones-3.jpg", caption: "Our drones at NIDAR" },
-{ file: "nidar-drones-2.jpg", caption: "Our drones at NIDAR" },
-{ file: "nidar-drones-1.jpg", caption: "Our drones at NIDAR" },
+{ file: "y1.jpeg", caption: "NIDAR 2026 Team" },
+{ file: "y2.jpeg", caption: "NIDAR 2026 Team" },
+{ file: "y3.jpeg", caption: "NIDAR 2026 Team" },
+{ file: "y4.jpeg", caption: "NIDAR 2026 Team" },
+{ file: "y5.jpeg", caption: "NIDAR 2026 Team" },
+{ file: "nidar-drone-hall.jpg", caption: "Our drone at NIDAR 2026" },
+{ file: "nidar-drones-3.jpg", caption: "Our drones at NIDAR 2026" },
+{ file: "nidar-drones-2.jpg", caption: "Our drones at NIDAR 2026" },
+{ file: "nidar-drones-1.jpg", caption: "Our drones at NIDAR 2026" },
 { file: "drone-ready-on-ground.jpg", caption: "Our drone on the ground" },
 { file: "drone-in-the-field.jpg", caption: "Drone in the field" },
-{ file: "drone-in-flight-2.jpg", caption: "Drone in flight" },
 { file: "drone-in-flight-1.jpg", caption: "Drone in flight" }
 ];
