@@ -43,6 +43,27 @@
       <div class="logo-stage "><div class="logo-coin"><img src="assets/drone-bot-club-logo.png" alt="Official Drone Bot Club logo" width="500" height="500"></div></div>
     </section>
 
+    <section class="gallery-section shell" id="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="gallery-head reveal">
+        <div><p class="eyebrow">Moments &amp; posters</p><h2 id="gallery-title">Club <span>gallery.</span></h2></div>
+        <div class="g-arrows"><button type="button" data-g-prev aria-label="Previous photos">←</button><button type="button" data-g-next aria-label="Next photos">→</button></div>
+      </div>
+      <div class="gallery-track" id="gallery-root" tabindex="0" aria-label="Club photos and posters"></div>
+    </section>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close">✕</button>
+      <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo">←</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo">→</button>
+    </dialog>
+
+    <div class="shell notice-wrap">
+      <div class="notice-bar" id="notice-bar" role="region" aria-label="Club notices" hidden>
+        <span class="notice-label"><span class="pulse-dot"></span> Notice</span>
+        <div class="notice-viewport" id="notice-root"></div>
+      </div>
+    </div>
+
     <section class="section shell" id="about">
       <div class="about-flow">
         <div class="reveal">
@@ -111,6 +132,9 @@
     <div class="footer-links"><a href="mailto:dronebotclub@geca.ac.in">dronebotclub@geca.ac.in</a><a href="https://www.instagram.com/drone_bot_club_geccs/" target="_blank" rel="noopener">@drone_bot_club_geccs ↗</a></div>
     <p class="footer-bottom">© Drone Bot Club · Official website</p>
   </footer>
+  <script src="gallery.js"></script>
+  <script src="notices.js"></script>
+  <script src="home.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

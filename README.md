@@ -8,6 +8,11 @@ Four-page responsive site: Home, Sponsors, Donation, Partnership.
 - Motion respects prefers-reduced-motion; pointer tilt is disabled on touch devices. On phones the three page buttons become a bottom tab bar.
 - Fonts (Chakra Petch, Manrope) load from Google Fonts; system fonts are used as fallback.
 
+## Gallery and Notices (Home page, under the hero)
+- **Photos and posters:** upload the image into `assets/gallery/`, then add one line to `gallery.js`, for example `{ file: "my-photo.jpg", caption: "Workshop day" },`. The order in the file is the order on the site. If the list is empty the gallery hides itself. The 3 `sample-*.jpg` files and their lines are placeholders; delete them when real photos are added.
+- **Notice bar:** edit `notices.js`. Each notice can have text, date, tag, link and an optional `until` date after which it disappears by itself. One notice shows as a fixed line, two or more scroll across the bar. If there are no notices the bar hides itself.
+- Neither file needs any design change. `home.js` draws both sections from those two files.
+
 ## Members page and Member login
 - members.html shows the active club members. Edit the MEMBERS list at the top of members.js to add people (name, role, photo, info, skills, links). Put photos in assets/members/.
 - member-login.html is a login page design only. It is not connected to anything, so no password is checked, stored or sent. A real login needs a backend (for example Google Apps Script with a members sheet).
