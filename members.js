@@ -22,7 +22,8 @@
 */
 const MEMBERS = [
   { name: "Sairaj Sangekar", role: "Club Head", group: "Core team", phone: "+91 86009 49193" },
-  { name: "R Nishad Kumar", role: "Sponsor Contact", group: "Core team", phone: "+91 86691 90385" },
+  { name: "Hrushikesh jadhav", role: "Club Co-Head", group: "Core team", phone: "+91 878 827 5647" },
+  { name: "R Nishad Kumar", role: "Sponsorship team", group: "Core team", phone: "+91 86691 90385" },
   { name: "Shravani Joshi", role: "Club Team", group: "Core team", phone: "+91 70208 02556" },
   { name: "Kartik Surwase", role: "Website Admin", group: "Core team", phone: "+91 85306 44363" }
 
