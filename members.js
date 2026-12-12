@@ -22,7 +22,6 @@
 */
 const MEMBERS = [
   { name: "Dr Sunil Hirekhan", role: "Faculty Coordinator", group: "Faculty advisor", phone: "+91 99708 84849" },
-  
   { name: "Sairaj Sangekar", role: "Club Head", group: "Core team", phone: "+91 86009 49193" },
   { name: "Hrushikesh jadhav", role: "Club Co-Head", group: "Core team", phone: "+91 878 827 5647" },
   { name: "R Nishad Kumar", role: "Sponsorship team", group: "Core team", phone: "+91 86691 90385" },
