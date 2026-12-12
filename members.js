@@ -34,7 +34,6 @@ const MEMBERS = [
   { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", phone: "+91 70205 78593" },
   { name: "Soham Deepak Tilkari", role: "Team Member", group: "Core team", phone: "+91 93702 07793" }
 ];
-
 (function renderMembers() {
   const root = document.getElementById("members-root");
   if (!root) return;
