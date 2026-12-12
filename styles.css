@@ -655,3 +655,39 @@ a.notice-item:hover .notice-text { color: var(--accent); text-decoration: underl
 .notice-bar.static .notice-viewport { padding-block: 6px; }
 .notice-bar.static .notice-track, .notice-bar.static .notice-group { width: 100%; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; }
 .notice-bar.static .notice-item { flex-wrap: wrap; row-gap: 4px; }
+
+/* ===== Donation levels (card style) ===== */
+#faculty[hidden] { display: none; }
+.member-grid.advisors { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: start; column-gap: clamp(30px, 6vw, 90px); }
+@media (max-width: 640px) { .member-grid.advisors { grid-template-columns: 1fr; } }
+
+.tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; align-items: stretch; }
+.tiers .tier {
+  --tc: var(--accent);
+  flex: 0 1 calc(25% - 18px); min-width: 235px; max-width: 340px; width: auto; aspect-ratio: auto; min-height: 480px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; justify-content: flex-start;
+  padding: 46px 26px 38px; margin: 0;
+  border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 6px solid var(--tc);
+  background: #09111b; transform: none; backdrop-filter: none;
+  transition: border-color 0.3s, translate 0.4s var(--ease);
+}
+.tiers .tier:hover { border-color: rgba(255, 255, 255, 0.08); border-top-color: var(--tc); translate: 0 -4px; }
+.tiers .tier h3 { font-size: 1.9rem; margin: 0; text-transform: none; letter-spacing: 0; }
+.tiers .tier .amt { color: var(--tc); font-family: var(--display); font-weight: 700; font-size: 1.9rem; margin: 22px 0 26px; max-width: none; }
+.tiers .tier .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; align-content: start; flex: 1; }
+.tiers .tier .perks li { color: var(--text); font-size: 1.08rem; line-height: 1.5; }
+.tiers .tier button {
+  margin-top: 28px; cursor: pointer; background: transparent; color: var(--text);
+  border: 3px solid var(--tc); border-radius: 999px; padding: 14px 30px;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; text-transform: none; white-space: nowrap;
+  transition: background 0.25s, color 0.25s;
+}
+.tiers .tier button:hover, .tiers .tier button:focus-visible { background: var(--tc); color: #07111d; }
+.tiers .t-bronze { --tc: #cd8a4f; }
+.tiers .t-silver { --tc: #d3dbe3; }
+.tiers .t-gold { --tc: #ffc107; }
+.tiers .t-platinum { --tc: #6fd3f7; }
+.tiers .t-diamond { --tc: #b79cff; }
+@media (max-width: 1100px) { .tiers .tier { flex-basis: calc(50% - 12px); } }
+@media (max-width: 640px) { .tiers .tier { flex-basis: 100%; max-width: 420px; min-height: 0; } }
+@media (hover: none) { .tiers .tier { transform: none; } }

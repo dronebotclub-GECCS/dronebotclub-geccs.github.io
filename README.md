@@ -1,12 +1,18 @@
 # Drone Bot Club official website
 
-Four-page responsive site: Home, Sponsors, Donation, Partnership.
+Responsive site: Home, Members, Sponsors, Support (donation.html), Partnership, Member login.
 
 ## Design
 - Flowing, non-boxy layout: round achievement badges, floating pills, open list rows, curved section bands, soft-edged panels.
 - Animated logo: spinning-coin intro, orbit rings with orbiting dots, radar sweep, breathing glow, light sweep, floating motion and pointer parallax. A short splash intro plays once per browser session on the Home page. The header logo has a spinning ring and turns on hover.
 - Motion respects prefers-reduced-motion; pointer tilt is disabled on touch devices. On phones the three page buttons become a bottom tab bar.
 - Fonts (Chakra Petch, Manrope) load from Google Fonts; system fonts are used as fallback.
+
+## Donation levels
+Bronze (<₹2K), Silver (>₹3K), Gold (>₹5K), Platinum (>₹10K), Diamond (>₹15K), each with its benefits, are in donation.html (search for `class="tiers"`). The "Choose" buttons fill the Support level in the form. If you change level names, update the `supportLevel` dropdown in donation.html AND the allowed list in apps-script/Code.gs, then redeploy the Apps Script.
+
+## Faculty advisors (Home page)
+Edit `advisors.js` to add or change faculty advisors (name, role, phone, optional photo, info, email). The page is still the file `donation.html`; only its visible name is now "Support".
 
 ## Gallery and Notices (Home page, under the hero)
 - **Photos and posters:** upload the image into `assets/gallery/`, then add one line to `gallery.js`, for example `{ file: "my-photo.jpg", caption: "Workshop day" },`. The order in the file is the order on the site. If the list is empty the gallery hides itself. The 3 `sample-*.jpg` files and their lines are placeholders; delete them when real photos are added.

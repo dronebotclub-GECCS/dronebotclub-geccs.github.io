@@ -17,14 +17,10 @@
   - To remove a notice: delete its line.
   - If this list is empty (or every notice has expired), the notice bar is hidden.
 
-  The line below is a SAMPLE. Replace or delete it.
+  The newest notice goes at the top.
 */
 const NOTICES = [
   { text: "Preparing for NIDAR 2027 — Mission One", tag: "Mission Update" },
   { text: "Recruitment coming soon — stay tuned for updates", tag: "Coming Soon" },
-  {
-    text: "We are looking for sponsors to support our autonomous drone systems",
-    tag: "Sponsors",
-    link: "https://dronebotclub-geccs.github.io/sponsors.html#sponsor-inquiry"
-  }
+  { text: "We are looking for sponsors to support our autonomous drone systems", tag: "Sponsors", link: "https://dronebotclub-geccs.github.io/sponsors.html#sponsor-inquiry" },
 ];

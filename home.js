@@ -121,4 +121,47 @@
     }
     viewport.appendChild(track);
   })();
+
+  /* ---------- Faculty advisors ---------- */
+  (function advisors() {
+    const section = document.getElementById("faculty");
+    const root = document.getElementById("faculty-root");
+    if (!section || !root || typeof ADVISORS === "undefined" || !ADVISORS.length) return;
+    section.hidden = false;
+
+    function initials(name) {
+      return name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join("").toUpperCase();
+    }
+    const grid = el("div", "member-grid advisors");
+    ADVISORS.forEach(function (m, i) {
+      if (!m || !m.name) return;
+      const card = el("article", "member reveal");
+      card.style.setProperty("--d", (i * 0.08) + "s");
+      const av = el("div", "m-avatar");
+      if (m.photo) {
+        const img = document.createElement("img");
+        img.src = m.photo; img.alt = m.name; img.loading = "lazy";
+        img.onerror = function () { av.textContent = initials(m.name); img.remove(); };
+        av.appendChild(img);
+      } else { av.textContent = initials(m.name); av.setAttribute("aria-hidden", "true"); }
+      card.appendChild(av);
+      card.appendChild(el("span", "m-role", m.role || "Faculty Advisor"));
+      card.appendChild(el("h3", "m-name", m.name));
+      if (m.info) card.appendChild(el("p", "m-info", m.info));
+      const links = el("div", "m-links");
+      if (m.phone) {
+        const a = el("a", "m-link", m.phone);
+        a.href = "tel:" + m.phone.replace(/[^+\d]/g, "");
+        links.appendChild(a);
+      }
+      if (m.email) {
+        const a = el("a", "m-link", "Email");
+        a.href = "mailto:" + m.email;
+        links.appendChild(a);
+      }
+      if (links.children.length) card.appendChild(links);
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+  })();
 })();

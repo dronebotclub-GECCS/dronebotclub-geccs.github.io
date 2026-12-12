@@ -21,19 +21,19 @@
   -----------------------------------------------------------------
 */
 const MEMBERS = [
-  { name: "Dr Sunil Hirekhan", role: "Faculty Coordinator", group: "Faculty advisor", phone: "+91 99708 84849" },
   { name: "Sairaj Sangekar", role: "Club Head", group: "Core team", phone: "+91 86009 49193" },
   { name: "Hrushikesh Jadhav", role: "Club Co-Head", group: "Core team", phone: "+91 878 827 5647" },
   { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Core team", phone: "+91 86691 90385" },
   { name: "Shravani Joshi", role: "Club Team", group: "Core team", phone: "+91 70208 02556" },
   { name: "Shaikh Ameen", role: "Team Member", group: "Core team", phone: "+91 90675 12943" },
-  { name: "Kartik Surwase", role: "Team Member", group: "Core team", phone: "+91 85306 44363" },
+  { name: "Kartik Surwase", role: "Website Admin", group: "Core team", phone: "+91 85306 44363" },
   { name: "Anjali Tidke", role: "Team Member", group: "Core team", phone: "+91 95183 75517" },
   { name: "Narayani Ingole", role: "Team Member", group: "Core team", phone: "+91 72492 42183" },
   { name: "Sahil Burbande", role: "Team Member", group: "Core team", phone: "+91 95522 50071" },
   { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", phone: "+91 70205 78593" },
   { name: "Soham Deepak Tilkari", role: "Team Member", group: "Core team", phone: "+91 93702 07793" }
 ];
+
 (function renderMembers() {
   const root = document.getElementById("members-root");
   if (!root) return;
