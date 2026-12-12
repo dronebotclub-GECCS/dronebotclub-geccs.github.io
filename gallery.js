@@ -16,16 +16,16 @@
   Order below = order on the website. Move a line up or down to change it.
 */
 const GALLERY = [
-  { file: "drone-in-flight-1.jpg", caption: "Drone in flight" },
-  { file: "drone-in-flight-2.jpg", caption: "Drone in flight" },
-  { file: "drone-in-the-field.jpg", caption: "Drone in the field" },
-  { file: "drone-ready-on-ground.jpg", caption: "Our drone on the ground" },
-  { file: "nidar-drones-1.jpg", caption: "Our drones at NIDAR" },
-  { file: "nidar-drones-2.jpg", caption: "Our drones at NIDAR" },
-  { file: "nidar-drones-3.jpg", caption: "Our drones at NIDAR" },
-  { file: "nidar-drone-hall.jpg", caption: "Our drone at NIDAR" },
-  { file: "poster-call-for-sponsors.jpg", caption: "Call for sponsors" },
-  { file: "poster-donate-now.jpg", caption: "Donate now" },
-  { file: "poster-eionic-official-sponsor.jpg", caption: "Eionic: Official Sponsor" },
   { file: "poster-logixair-manufacturing-partner.jpg", caption: "LogixAir: Manufacturing Partner" },
+  { file: "poster-eionic-official-sponsor.jpg", caption: "Eionic: Official Sponsor" },
+  { file: "poster-donate-now.jpg", caption: "Donate now" },
+  { file: "poster-call-for-sponsors.jpg", caption: "Call for sponsors" },
+  { file: "nidar-drone-hall.jpg", caption: "Our drone at NIDAR" },
+  { file: "nidar-drones-3.jpg", caption: "Our drones at NIDAR" },
+  { file: "nidar-drones-2.jpg", caption: "Our drones at NIDAR" },
+  { file: "nidar-drones-1.jpg", caption: "Our drones at NIDAR" },
+  { file: "drone-ready-on-ground.jpg", caption: "Our drone on the ground" },
+  { file: "drone-in-the-field.jpg", caption: "Drone in the field" },
+  { file: "drone-in-flight-2.jpg", caption: "Drone in flight" },
+  { file: "drone-in-flight-1.jpg", caption: "Drone in flight" }
 ];
