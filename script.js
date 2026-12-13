@@ -318,3 +318,40 @@ document.querySelectorAll("form[data-form-type]").forEach(function (form) {
     });
   });
 })();
+
+// Floating "Chat with us" button -> opens WhatsApp with a typed message
+// Put the club's WhatsApp number below: country code + number, digits only (India example: 919876543210).
+// Leave it empty and the button is hidden.
+const WHATSAPP_NUMBER = "918530644363";
+const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more about the club. Could you please tell me what you work on and how I can join?";
+
+(function () {
+  const number = String(WHATSAPP_NUMBER).replace(/\D/g, "");
+  if (number.length < 10 || number.length > 15) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "chat-widget";
+  wrap.innerHTML =
+    '<div class="chat-bubble" role="status" hidden>' +
+      '<button type="button" class="chat-bubble-close" aria-label="Close message">×</button>' +
+      '<strong>Questions about the club?</strong><span>Chat with us on WhatsApp.</span>' +
+    '</div>' +
+    '<a class="chat-btn" target="_blank" rel="noopener" aria-label="Chat with Drone Bot Club on WhatsApp">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6a.6.6 0 0 1-1-.46V16A2.5 2.5 0 0 1 4 13.5z"/><circle cx="8.5" cy="9.5" r="1.1"/><circle cx="12" cy="9.5" r="1.1"/><circle cx="15.5" cy="9.5" r="1.1"/></svg>' +
+      '<span>Chat with us</span>' +
+    '</a>';
+  wrap.querySelector(".chat-btn").href = "https://wa.me/" + number + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  document.body.appendChild(wrap);
+
+  // small greeting bubble, shown once per visit
+  const bubble = wrap.querySelector(".chat-bubble");
+  let seen = false;
+  try { seen = sessionStorage.getItem("dbc-chat-bubble") === "1"; } catch (e) {}
+  function hideBubble() {
+    bubble.hidden = true;
+    try { sessionStorage.setItem("dbc-chat-bubble", "1"); } catch (e) {}
+  }
+  bubble.querySelector(".chat-bubble-close").addEventListener("click", hideBubble);
+  wrap.querySelector(".chat-btn").addEventListener("click", hideBubble);
+  if (!seen) window.setTimeout(function () { bubble.hidden = false; }, 5000);
+})();
