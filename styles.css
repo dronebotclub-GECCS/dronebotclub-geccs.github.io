@@ -782,3 +782,24 @@ a.notice-item:hover .notice-text { color: var(--accent); text-decoration: underl
 :root[data-theme="light"] .college { background: linear-gradient(170deg, #ffffff, rgba(255,255,255,0.6)); box-shadow: 0 24px 60px -34px rgba(15,45,75,0.3); }
 @media (max-width: 760px) { .college { border-radius: 48px; } }
 .college h2 span { color: var(--accent); }
+
+/* ---------- Floating chat button (WhatsApp) ---------- */
+.chat-widget { position: fixed; right: 22px; bottom: 22px; z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.chat-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px; background: #1fa855; color: #fff; font-family: var(--display); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; box-shadow: 0 14px 34px -10px rgba(31, 168, 85, 0.7); transition: transform 0.3s var(--ease), box-shadow 0.3s; animation: chatPulse 3.2s ease-out infinite; }
+.chat-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -10px rgba(31, 168, 85, 0.85); }
+.chat-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chat-btn svg { width: 24px; height: 24px; fill: #fff; flex: none; }
+.chat-btn svg circle { fill: #1fa855; }
+.chat-bubble { position: relative; max-width: 230px; padding: 14px 34px 14px 16px; border-radius: 22px 22px 6px 22px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55); display: grid; gap: 2px; font-size: 0.88rem; line-height: 1.4; animation: fadeIn 0.5s var(--ease) both; }
+.chat-bubble[hidden] { display: none; }
+.chat-bubble strong { font-family: var(--display); font-size: 0.92rem; }
+.chat-bubble span { color: var(--muted); }
+.chat-bubble-close { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.chat-bubble-close:hover { color: var(--text); background: var(--accent-soft); }
+@keyframes chatPulse { 0% { box-shadow: 0 14px 34px -10px rgba(31,168,85,0.7), 0 0 0 0 rgba(31,168,85,0.45); } 70%, 100% { box-shadow: 0 14px 34px -10px rgba(31,168,85,0.7), 0 0 0 16px rgba(31,168,85,0); } }
+@media (prefers-reduced-motion: reduce) { .chat-btn { animation: none; } }
+@media (max-width: 760px) {
+  .chat-widget { right: 14px; bottom: 86px; }
+  .chat-btn { padding: 0; width: 54px; height: 54px; justify-content: center; }
+  .chat-btn span { display: none; }
+}
