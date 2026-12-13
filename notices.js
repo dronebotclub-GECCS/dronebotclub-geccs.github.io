@@ -22,5 +22,5 @@
 const NOTICES = [
   { text: "Preparing for NIDAR 2027 — Mission One", tag: "Mission Update" },
   { text: "Recruitment coming soon — stay tuned for updates", tag: "Coming Soon" },
-  { text: "We are looking for sponsors to support our autonomous drone systems", tag: "Sponsors", link: "https://dronebotclub-geccs.in/sponsors.html#sponsor-inquiry" },
+  { text: "We are looking for sponsors to support our autonomous drone systems", tag: "Sponsors", link: "https://dronebotclub-geccs.github.io/sponsors.html#sponsor-inquiry" },
 ];
