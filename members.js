@@ -25,6 +25,10 @@ const MEMBERS = [
   { name: "Sairaj Sangekar", role: "Club Head", group: "Core team", info: "Team Captain", phone: "+91 86009 49193" },
   { name: "Hrushikesh Jadhav", role: "Club Co-Head", group: "Core team", info: "Team Captain", phone: "+91 878 827 5647" },
 
+  //sp team
+  { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Core team", info: "Design Team", phone: "+91 86691 90385" },
+  { name: "Shravani Joshi", role: "Club Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 70208 02556" },
+
   // Processing Team
   { name: "Anjali Tidke", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 95183 75517" },
   { name: "Shaikh Ameen", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 90675 12943" },
@@ -34,11 +38,9 @@ const MEMBERS = [
   // Ground Control Station (GCS)
   { name: "Narayani Ingole", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 72492 42183" },
   { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 70205 78593" },
-  { name: "Shravani Joshi", role: "Club Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 70208 02556" },
 
   // Design Team
-  { name: "Sahil Burbande", role: "Team Member", group: "Core team", info: "Design Team", phone: "+91 95522 50071" },
-  { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Core team", info: "Design Team", phone: "+91 86691 90385" }
+  { name: "Sahil Burbande", role: "Team Member", group: "Core team", info: "Design Team", phone: "+91 95522 50071" }
 ];
 
 (function renderMembers() {
