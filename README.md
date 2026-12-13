@@ -56,3 +56,6 @@ The UPI QR visibly shows the recipient name Hrushikesh Vijay Jadhav. Confirm tha
 The achievements shown on Home are taken from the official brochure; no year was printed there. Sponsor/contact details are based on the sponsor brochure and the details provided by the club admin.
 
 
+
+## Dark / light theme
+The round sun/moon button in the header switches theme. The choice is remembered per browser (`localStorage`, key `dbc-theme`). Dark is the default. Light colours live in the last block of `styles.css` under `:root[data-theme="light"]`.
