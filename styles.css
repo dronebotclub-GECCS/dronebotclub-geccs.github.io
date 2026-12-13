@@ -759,3 +759,17 @@ a.notice-item:hover .notice-text { color: var(--accent); text-decoration: underl
   :root[data-theme="light"] .site-header { background: rgba(255, 255, 255, 0.95); }
 }
 @media (max-width: 760px) { .nav-cta { white-space: nowrap; padding: 8px 12px; } }
+@media (min-width: 761px) {
+  .nav-cta, .brand-copy small { white-space: nowrap; }
+  .page-button { padding-inline: 11px; letter-spacing: 0.08em; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .brand-copy strong { white-space: nowrap; font-size: 0.88rem; letter-spacing: 0.05em; }
+  .brand-copy small { display: none; }
+  .page-button { padding-inline: 8px; font-size: 0.8rem; letter-spacing: 0.05em; }
+  .site-header { gap: 8px; }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  .brand-copy { display: none; }
+  .nav-cta { padding-inline: 12px; font-size: 0.72rem; }
+}
