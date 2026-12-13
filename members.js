@@ -21,17 +21,24 @@
   -----------------------------------------------------------------
 */
 const MEMBERS = [
-  { name: "Sairaj Sangekar", role: "Club Head", group: "Core team", phone: "+91 86009 49193" },
-  { name: "Hrushikesh Jadhav", role: "Club Co-Head", group: "Core team", phone: "+91 878 827 5647" },
-  { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Core team", phone: "+91 86691 90385" },
-  { name: "Shravani Joshi", role: "Club Team Member", group: "Core team", phone: "+91 70208 02556" },
-  { name: "Shaikh Ameen", role: "Team Member", group: "Core team", phone: "+91 90675 12943" },
-  { name: "Kartik Surwase", role: "Team Member", group: "Core team", phone: "+91 85306 44363" },
-  { name: "Anjali Tidke", role: "Team Member", group: "Core team", phone: "+91 95183 75517" },
-  { name: "Narayani Ingole", role: "Team Member", group: "Core team", phone: "+91 72492 42183" },
-  { name: "Sahil Burbande", role: "Team Member", group: "Core team", phone: "+91 95522 50071" },
-  { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", phone: "+91 70205 78593" },
-  { name: "Soham Deepak Tilkari", role: "Team Member", group: "Core team", phone: "+91 93702 07793" }
+  // Team Captains
+  { name: "Sairaj Sangekar", role: "Club Head", group: "Team Captains", phone: "+91 86009 49193" },
+  { name: "Hrushikesh Jadhav", role: "Club Co-Head", group: "Team Captains", phone: "+91 878 827 5647" },
+
+  // Processing Team
+  { name: "Anjali Tidke", role: "Team Member", group: "Processing Team", phone: "+91 95183 75517" },
+  { name: "Shaikh Ameen", role: "Team Member", group: "Processing Team", phone: "+91 90675 12943" },
+  { name: "Kartik Surwase", role: "Team Member", group: "Processing Team", phone: "+91 85306 44363" },
+  { name: "Soham Deepak Tilkari", role: "Team Member", group: "Processing Team", phone: "+91 93702 07793" },
+
+  // Ground Control Station (GCS)
+  { name: "Narayani Ingole", role: "Team Member", group: "Ground Control Station (GCS)", phone: "+91 72492 42183" },
+  { name: "Sharvari Choudhari", role: "Team Member", group: "Ground Control Station (GCS)", phone: "+91 70205 78593" },
+  { name: "Shravani Joshi", role: "Club Team Member", group: "Ground Control Station (GCS)", phone: "+91 70208 02556" },
+
+  // Design Team
+  { name: "Sahil Burbande", role: "Team Member", group: "Design Team", phone: "+91 95522 50071" },
+  { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Design Team", phone: "+91 86691 90385" }
 ];
 
 (function renderMembers() {
