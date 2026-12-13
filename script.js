@@ -294,3 +294,27 @@ document.querySelectorAll("form[data-form-type]").forEach(function (form) {
     status.textContent = "Member login is not active yet. The club will enable it soon.";
   });
 })();
+
+// Dark / light theme toggle (choice is remembered in this browser)
+(function () {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const buttons = document.querySelectorAll("[data-theme-toggle]");
+  function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    if (meta) meta.setAttribute("content", theme === "light" ? "#eef4f9" : "#07111d");
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+      b.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+    });
+  }
+  apply(current());
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      const next = current() === "light" ? "dark" : "light";
+      apply(next);
+      try { localStorage.setItem("dbc-theme", next); } catch (e) { /* storage blocked: theme still works for this visit */ }
+    });
+  });
+})();
