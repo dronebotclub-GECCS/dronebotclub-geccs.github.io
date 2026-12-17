@@ -803,3 +803,20 @@ a.notice-item:hover .notice-text { color: var(--accent); text-decoration: underl
   .chat-btn { padding: 0; width: 54px; height: 54px; justify-content: center; }
   .chat-btn span { display: none; }
 }
+
+/* ---------- Scroll drone ---------- */
+.fly-drone { position: fixed; top: 0; right: 24px; width: 74px; height: 56px; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.8s; display: none; will-change: transform; }
+.fly-drone.on { opacity: 0.92; }
+@media (min-width: 1100px) { .fly-drone { display: block; } }
+.fly-drone svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
+.fly-drone .fd-arms path { stroke: var(--muted); stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.fly-drone .fd-disc { fill: var(--accent); opacity: 0.16; }
+.fly-drone .fd-blade { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; opacity: 0.8; transform-box: fill-box; transform-origin: center; animation: fdSpin 0.22s linear infinite; }
+.fly-drone .fd-body { fill: var(--accent); }
+.fly-drone .fd-cam { fill: #07111d; stroke: var(--gold); stroke-width: 1.6; }
+.fly-drone .fd-led { fill: var(--gold); animation: fdBlink 1.4s ease-in-out infinite; }
+.fly-drone .fd-shadow { fill: #000; opacity: 0; }
+@keyframes fdSpin { to { transform: rotate(180deg); } }
+@keyframes fdBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+:root[data-theme="light"] .fly-drone svg { filter: drop-shadow(0 8px 8px rgba(15, 45, 75, 0.3)); }
+:root[data-theme="light"] .fly-drone .fd-blade { stroke: #0c1c2c; }

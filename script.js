@@ -355,3 +355,55 @@ const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more 
   wrap.querySelector(".chat-btn").addEventListener("click", hideBubble);
   if (!seen) window.setTimeout(function () { bubble.hidden = false; }, 5000);
 })();
+
+// Little drone that flies down the page as you scroll (desktop only, off for reduced motion)
+(function () {
+  if (reducedMotion) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const wrap = document.createElement("div");
+  wrap.className = "fly-drone";
+  wrap.setAttribute("aria-hidden", "true");
+  wrap.innerHTML =
+    '<svg viewBox="0 0 84 64" focusable="false">' +
+      '<ellipse class="fd-shadow" cx="42" cy="58" rx="20" ry="3.5"/>' +
+      '<g class="fd-arms"><path d="M33 28 14 15M51 28 70 15M33 36 14 49M51 36 70 49"/></g>' +
+      '<g class="fd-rotors">' +
+        '<g transform="translate(14 15) scale(1 .42)"><circle class="fd-disc" r="14"/><line class="fd-blade" x1="-14" y1="0" x2="14" y2="0"/></g>' +
+        '<g transform="translate(70 15) scale(1 .42)"><circle class="fd-disc" r="14"/><line class="fd-blade" x1="-14" y1="0" x2="14" y2="0"/></g>' +
+        '<g transform="translate(14 49) scale(1 .42)"><circle class="fd-disc" r="14"/><line class="fd-blade" x1="-14" y1="0" x2="14" y2="0"/></g>' +
+        '<g transform="translate(70 49) scale(1 .42)"><circle class="fd-disc" r="14"/><line class="fd-blade" x1="-14" y1="0" x2="14" y2="0"/></g>' +
+      '</g>' +
+      '<rect class="fd-body" x="29" y="22" width="26" height="20" rx="10"/>' +
+      '<circle class="fd-cam" cx="42" cy="38" r="4.2"/>' +
+      '<circle class="fd-led" cx="42" cy="26.5" r="2"/>' +
+    '</svg>';
+  document.body.appendChild(wrap);
+
+  let x = 0, y = 120, tilt = 0, vel = 0, lastScroll = window.scrollY, started = false;
+  const clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  function frame(t) {
+    if (window.innerWidth >= 1100) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = clamp(window.scrollY / max, 0, 1);
+      const top = 96, bottom = window.innerHeight - 250;
+      const targetY = top + p * (bottom - top);
+      const targetX = Math.sin(p * Math.PI * 7) * 22;
+      if (!started) { y = targetY; x = targetX; started = true; wrap.classList.add("on"); }
+      y += (targetY - y) * 0.07;
+      const dx = targetX - x;
+      x += dx * 0.07;
+      const dv = window.scrollY - lastScroll;
+      lastScroll = window.scrollY;
+      vel += (dv - vel) * 0.12;
+      const lean = clamp(dx * 0.5 + vel * 0.35, -16, 16);
+      tilt += (lean - tilt) * 0.12;
+      const calm = 1 - Math.min(1, Math.abs(vel) / 6);
+      const bob = Math.sin(t / 420) * (1.5 + 4.5 * calm);
+      wrap.style.transform = "translate3d(" + x.toFixed(1) + "px," + (y + bob).toFixed(1) + "px,0) rotate(" + tilt.toFixed(1) + "deg)";
+      wrap.style.setProperty("--shadow", (0.25 + 0.45 * calm).toFixed(2));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
