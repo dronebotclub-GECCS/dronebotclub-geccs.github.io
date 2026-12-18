@@ -16,6 +16,6 @@
   The order here is the order on the website. If the list is empty, the section is hidden.
 */
 const ADVISORS = [
-  { name: "Dr Sunil Hirekhan", role: "Faculty Advisor", photo: "assets/gallery/sunil-hirekhan.jpg", info: "Head of the Department (Electronics Department)", phone: "+91 99708 84849" },
-  { name: "Prachi Bhagat", role: "Faculty Advisor", phone: "+91 77983 53599" },
+  { name: "Dr Sunil Hirekhan", role: "Faculty Advisor", photo: "assets/gallery/sunil-hirekhan.jpg", info: "Head of the Department (Electronics Department)", phone: "" },
+  { name: "Prachi Bhagat", role: "Faculty Advisor", phone: "" },
 ];
