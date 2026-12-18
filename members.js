@@ -27,20 +27,20 @@ const MEMBERS = [
 
   //sp team
   { name: "R Nishad Kumar", role: "Sponsorship Team", group: "Core team", info: "Design Team", phone: "+91 86691 90385" },
-  { name: "Shravani Joshi", role: "Club Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 70208 02556" },
+  { name: "Shravani Joshi", role: "Club Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "" },
 
   // Processing Team
-  { name: "Anjali Tidke", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 95183 75517" },
-  { name: "Shaikh Ameen", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 90675 12943" },
-  { name: "Kartik Surwase", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 85306 44363" },
-  { name: "Soham Deepak Tilkari", role: "Team Member", group: "Core team", info: "Processing Team", phone: "+91 93702 07793" },
+  { name: "Anjali Tidke", role: "Team Member", group: "Core team", info: "Processing Team", phone: "" },
+  { name: "Shaikh Ameen", role: "Team Member", group: "Core team", info: "Processing Team", phone: "" },
+  { name: "Kartik Surwase", role: "Team Member", group: "Core team", info: "Processing Team", phone: "" },
+  { name: "Soham Deepak Tilkari", role: "Team Member", group: "Core team", info: "Processing Team", phone: "" },
 
   // Ground Control Station (GCS)
-  { name: "Narayani Ingole", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 72492 42183" },
-  { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "+91 70205 78593" },
+  { name: "Narayani Ingole", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "" },
+  { name: "Sharvari Choudhari", role: "Team Member", group: "Core team", info: "Ground Control Station (GCS)", phone: "" },
 
   // Design Team
-  { name: "Sahil Burbande", role: "Team Member", group: "Core team", info: "Design Team", phone: "+91 95522 50071" }
+  { name: "Sahil Burbande", role: "Team Member", group: "Core team", info: "Design Team", phone: "" }
 ];
 
 (function renderMembers() {
