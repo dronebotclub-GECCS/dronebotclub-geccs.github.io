@@ -353,7 +353,7 @@ const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more 
   }
   bubble.querySelector(".chat-bubble-close").addEventListener("click", hideBubble);
   wrap.querySelector(".chat-btn").addEventListener("click", hideBubble);
-  if (!seen) window.setTimeout(function () { bubble.hidden = false; }, 5000);
+  if (!seen) window.setTimeout(function () { if (!window.dbcPopupOpen) bubble.hidden = false; }, 5000);
 })();
 
 // Little drone that flies down the page as you scroll (desktop only, off for reduced motion)
@@ -406,4 +406,48 @@ const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more 
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+
+// Poster pop-up on the Home page: "Call for Sponsors" poster + a Contact us button that opens WhatsApp
+// Set SHOW_POSTER_POPUP to false to switch it off. Change POPUP_POSTER to show a different poster.
+const SHOW_POSTER_POPUP = true;
+const POPUP_POSTER = "assets/poster-popup.jpg";
+const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / partnership with your club. Please share the details.";
+
+(function () {
+  if (!SHOW_POSTER_POPUP || !document.getElementById("gallery")) return;
+  const number = String(typeof WHATSAPP_NUMBER === "string" ? WHATSAPP_NUMBER : "").replace(/\D/g, "");
+  if (number.length < 10 || number.length > 15 || typeof HTMLDialogElement === "undefined") return;
+  let seen = false;
+  try { seen = sessionStorage.getItem("dbc-poster-popup") === "1"; } catch (e) {}
+  if (seen) return;
+
+  const dlg = document.createElement("dialog");
+  dlg.className = "poster-popup";
+  dlg.setAttribute("aria-label", "Call for sponsors");
+  dlg.innerHTML =
+    '<button type="button" class="pp-close" aria-label="Close">\u00d7</button>' +
+    '<img class="pp-img" alt="Drone Bot Club: Call for sponsors. Partner with the minds building tomorrow.">' +
+    '<a class="button pp-contact" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6a.6.6 0 0 1-1-.46V16A2.5 2.5 0 0 1 4 13.5z"/></svg>' +
+      'Contact us <small>on WhatsApp</small>' +
+    '</a>';
+  dlg.querySelector(".pp-img").src = POPUP_POSTER;
+  dlg.querySelector(".pp-contact").href = "https://wa.me/" + number + "?text=" + encodeURIComponent(POPUP_MESSAGE);
+  document.body.appendChild(dlg);
+
+  function close() {
+    window.dbcPopupOpen = false;
+    try { sessionStorage.setItem("dbc-poster-popup", "1"); } catch (e) {}
+    if (dlg.open) dlg.close();
+  }
+  dlg.querySelector(".pp-close").addEventListener("click", close);
+  dlg.querySelector(".pp-contact").addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener("cancel", function () { window.dbcPopupOpen = false; try { sessionStorage.setItem("dbc-poster-popup", "1"); } catch (e) {} });
+
+  window.setTimeout(function () {
+    window.dbcPopupOpen = true;
+    try { dlg.showModal(); } catch (e) { window.dbcPopupOpen = false; }
+  }, 2500);
 })();
