@@ -411,7 +411,7 @@ const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more 
 // Poster pop-up on the Home page: "Call for Sponsors" poster + a Contact us button that opens WhatsApp
 // Set SHOW_POSTER_POPUP to false to switch it off. Change POPUP_POSTER to show a different poster.
 const SHOW_POSTER_POPUP = true;
-const POPUP_POSTER = "assets/poster-popup.jpg";
+const POPUP_POSTER = "assets/gallery/Untitled - September 23, 2026 at 21.53.19-1.png";
 const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / partnership with your club. Please share the details.";
 
 (function () {
