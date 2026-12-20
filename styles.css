@@ -1045,3 +1045,55 @@ a.pill { cursor: pointer; }
 :root[data-theme="light"] .vision-soon { background: linear-gradient(170deg, #fff, rgba(255,255,255,0.6)); }
 @media (max-width: 760px) { .vision-soon { border-radius: 48px; } }
 @media (hover: hover) and (pointer: fine) { .nav-drop:hover > .drop-toggle[aria-current="page"] { background: var(--accent); color: var(--accent-ink); } }
+
+/* Map: animated location marker */
+.map-pin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 2; pointer-events: none; }
+.map-pin b { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: rgba(239, 189, 53, 0.55); border: 2px solid var(--gold); animation: mapRing 2.8s cubic-bezier(.2,.6,.3,1) infinite; }
+.map-pin b:nth-child(2) { animation-delay: .9s; }
+.map-pin b:nth-child(3) { animation-delay: 1.8s; }
+.map-pin em { position: absolute; left: 50%; top: -74px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--display); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; background: var(--gold); color: #1a1202; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55); animation: mapBob 2.4s ease-in-out infinite; }
+.map-pin em::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: var(--gold); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+@keyframes mapRing { 0% { transform: scale(.4); opacity: .95; } 100% { transform: scale(7); opacity: 0; } }
+@keyframes mapBob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -7px); } }
+@media (prefers-reduced-motion: reduce) { .map-pin b, .map-pin em { animation: none; } .map-pin b:nth-child(n+2) { display: none; } }
+
+/* ---------- Tighter spacing ---------- */
+.section { padding-block: clamp(36px, 5vw, 68px); }
+.section-head { gap: 12px; margin-bottom: clamp(22px, 3.2vw, 36px); }
+.hero { padding-top: 108px; padding-bottom: clamp(28px, 4vw, 52px); }
+.ticker { margin-top: clamp(30px, 4vw, 48px); }
+.member-group + .member-group { margin-top: clamp(30px, 4vw, 52px); }
+.row { padding-block: 22px; }
+.person { padding-block: 20px; }
+.site-footer { margin-top: clamp(30px, 4vw, 56px); padding-block: 30px 40px; }
+.collab-jump { margin-bottom: clamp(26px, 4vw, 44px); }
+.vision-statement { margin-bottom: clamp(28px, 4vw, 48px); }
+.gallery-section { padding-block: 0; }
+@media (max-width: 760px) {
+  .hero { padding-top: 92px; }
+  .section { padding-block: 30px; }
+}
+
+/* ---------- Background pattern: dot grid + faint orbit rings ---------- */
+:root { --dot: rgba(86, 208, 255, 0.16); --ring: rgba(86, 208, 255, 0.07); }
+:root[data-theme="light"] { --dot: rgba(15, 80, 130, 0.22); --ring: rgba(15, 80, 130, 0.09); }
+html {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
+body {
+  background:
+    radial-gradient(900px 520px at 50% -6%, rgba(86, 208, 255, 0.09), transparent 70%),
+    radial-gradient(circle at 92% 18%, transparent 0 190px, var(--ring) 191px 192px, transparent 193px 290px, var(--ring) 291px 292px, transparent 293px 400px, var(--ring) 401px 402px, transparent 403px),
+    radial-gradient(circle at 4% 78%, transparent 0 140px, var(--ring) 141px 142px, transparent 143px 240px, var(--ring) 241px 242px, transparent 243px),
+    transparent;
+  background-attachment: fixed;
+}
+/* dots fade near the middle so text stays calm */
+html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, var(--bg) 0, transparent 75%); opacity: .55; }
+.band { background-color: rgba(10, 23, 36, 0.72); }
+:root[data-theme="light"] .band { background-color: rgba(228, 237, 245, 0.8); }
