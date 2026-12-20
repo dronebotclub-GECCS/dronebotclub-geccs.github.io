@@ -22,10 +22,13 @@
     </a>
     <nav class="main-nav" aria-label="Website pages">
       <a class="page-button" href="index.html" aria-current="page">Home</a>
-      <a class="page-button" href="members.html">Members</a>
-      <a class="page-button" href="sponsors.html">Sponsors</a>
-      <a class="page-button" href="donation.html">Support</a>
-      <a class="page-button" href="partnership.html">Partnership</a>
+      <a class="page-button" href="members.html">Team</a>
+      <a class="page-button" href="projects.html">Projects</a>
+      <div class="nav-drop" data-drop>
+        <button type="button" class="page-button drop-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="support-menu"><span class="lbl-full">Support us</span><span class="lbl-short">Support</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button>
+        <div class="drop-menu" id="support-menu" role="menu" aria-label="Support us"><a role="menuitem" href="sponsors.html"><strong>Sponsor</strong><small>Back our next build</small></a><a role="menuitem" href="partnership.html"><strong>Partnership</strong><small>Build something with us</small></a><a role="menuitem" href="donation.html"><strong>Donation</strong><small>Support the club directly</small></a></div>
+      </div>
+      <a class="page-button" href="collaboration.html"><span class="lbl-full">Collaboration</span><span class="lbl-short">Collab</span></a>
     </nav>
     <a class="nav-cta" href="member-login.html">Member login <span aria-hidden="true">→</span></a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
@@ -137,16 +140,24 @@
     <section class="section shell reveal"><div class="cta-band"><div><p class="eyebrow">Learn · Build · Test · Compete</p><h2>Build the future with <span>Drone Bot Club.</span></h2></div><a class="button button-primary" href="partnership.html">Partner with us <span aria-hidden="true">↗</span></a></div></section>
     <section class="section shell reveal" id="college">
       <div class="college">
-        <p class="eyebrow">About our college</p>
-        <h2>Where we <span>build.</span></h2>
-        <p>Drone Bot Club is a student-driven technical club based at Government College of Engineering, Chhatrapati Sambhajinagar (GECA), Maharashtra. Our team focuses on designing, building, and testing autonomous drone systems.</p>
-        <a class="button button-ghost" href="https://geca.ac.in/default.aspx" target="_blank" rel="noopener">Visit our college website <span aria-hidden="true">↗</span></a>
+        <a class="college-logo" href="https://geca.ac.in/default.aspx" target="_blank" rel="noopener" aria-label="Government College of Engineering, Chhatrapati Sambhajinagar (opens the college website)"><img src="assets/geca-logo.png" alt="GECA logo: Government College of Engineering, Chhatrapati Sambhajinagar" width="240" height="240"></a>
+        <div class="college-copy">
+          <p class="eyebrow">About our college</p>
+          <h2>Where we <span>build.</span></h2>
+          <p>Drone Bot Club is a student-driven technical club based at Government College of Engineering, Chhatrapati Sambhajinagar (GECA), Maharashtra. Our team focuses on designing, building, and testing autonomous drone systems.</p>
+          <a class="button button-ghost" href="https://geca.ac.in/default.aspx" target="_blank" rel="noopener">Visit our college website <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer shell">
-    <div class="footer-brand"><img src="assets/drone-bot-club-logo.png" alt=""><div><strong>DRONE BOT CLUB</strong><small>Government College of Engineering, Aurangabad, Chh. Sambhajinagar</small></div></div>
+    <div class="footer-map reveal">
+      <iframe title="Map: Drone Bot Club, Government College of Engineering, Chhatrapati Sambhajinagar" src="https://www.google.com/maps?q=Government+College+of+Engineering+Chhatrapati+Sambhajinagar+Station+Road+Osmanpura+431005&z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <span class="map-chip"><i aria-hidden="true"></i>Drone Bot Club · GECA</span>
+      <a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Government+College+of+Engineering+Chhatrapati+Sambhajinagar+Station+Road+Osmanpura+431005" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-brand"><img src="assets/drone-bot-club-logo.png" alt=""><div><strong>DRONE BOT CLUB</strong><address>Government College of Engineering, Chhatrapati Sambhajinagar (GECA)<br>Station Road, Osmanpura, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra – 431005</address></div></div>
     <div class="footer-links"><a href="mailto:dronebotclub@geca.ac.in">dronebotclub@geca.ac.in</a><a href="https://www.instagram.com/drone_bot_club_geccs/" target="_blank" rel="noopener">@drone_bot_club_geccs ↗</a></div>
     <p class="footer-bottom">© Drone Bot Club · Official website</p>
   </footer>

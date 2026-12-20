@@ -411,7 +411,7 @@ const WHATSAPP_MESSAGE = "Hello Drone Bot Club! I am interested in knowing more 
 // Poster pop-up on the Home page: "Call for Sponsors" poster + a Contact us button that opens WhatsApp
 // Set SHOW_POSTER_POPUP to false to switch it off. Change POPUP_POSTER to show a different poster.
 const SHOW_POSTER_POPUP = true;
-const POPUP_POSTER = "assets/gallery/Untitled - September 23, 2026 at 21.53.19-1.png";
+const POPUP_POSTER = "assets/poster-popup.jpg";
 const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / partnership with your club. Please share the details.";
 
 (function () {
@@ -450,4 +450,57 @@ const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / par
     window.dbcPopupOpen = true;
     try { dlg.showModal(); } catch (e) { window.dbcPopupOpen = false; }
   }, 2500);
+})();
+
+// "Support us" dropdown (Sponsor / Partnership / Donation)
+(function () {
+  const drops = document.querySelectorAll("[data-drop]");
+  if (!drops.length) return;
+  function sync() {
+    document.documentElement.classList.toggle("drop-open", !!document.querySelector("[data-drop].open"));
+  }
+  function close(d) {
+    d.classList.remove("open");
+    const b = d.querySelector(".drop-toggle");
+    if (b) b.setAttribute("aria-expanded", "false");
+    sync();
+  }
+  drops.forEach(function (d) {
+    const btn = d.querySelector(".drop-toggle");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const willOpen = !d.classList.contains("open");
+      drops.forEach(close);
+      if (willOpen) { d.classList.add("open"); btn.setAttribute("aria-expanded", "true"); sync(); }
+    });
+    d.addEventListener("mouseleave", function () {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) close(d);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    drops.forEach(function (d) { if (!d.contains(e.target)) close(d); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    drops.forEach(function (d) {
+      if (d.classList.contains("open")) { close(d); const b = d.querySelector(".drop-toggle"); if (b) b.focus(); }
+    });
+  });
+})();
+
+// Collaboration page: each "Collaborate with us" button opens WhatsApp with a typed message
+// (uses WHATSAPP_NUMBER above; without it the button falls back to email)
+(function () {
+  const links = document.querySelectorAll("[data-collab]");
+  if (!links.length) return;
+  const n = String(typeof WHATSAPP_NUMBER === "string" ? WHATSAPP_NUMBER : "").replace(/\D/g, "");
+  if (n.length < 10 || n.length > 15) return;
+  links.forEach(function (a) {
+    const kind = (a.dataset.collab || "collaboration").toLowerCase();
+    const article = /^[aeiou]/.test(kind) ? "an" : "a";
+    const text = "Hi Drone Bot Club, we would like to discuss " + article + " " + kind + " with your club. Please get in touch.";
+    a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(text);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
 })();
