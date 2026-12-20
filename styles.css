@@ -1252,3 +1252,43 @@ body {
   .site-header, .site-header.scrolled { background: rgba(17, 18, 20, 0.88); }
   :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.scrolled { background: rgba(255, 255, 255, 0.9); }
 }
+
+/* background pattern removed: clean dark with soft orange glow */
+body {
+  background:
+    radial-gradient(900px 520px at 50% -6%, rgba(255, 107, 0, 0.10), transparent 70%),
+    var(--bg);
+  background-attachment: scroll, scroll;
+  background-size: auto, auto;
+}
+
+/* ---------- Background: topographic contour lines (terrain map look) ---------- */
+:root { --topo: url("assets/topo-dark.svg"); }
+:root[data-theme="light"] { --topo: url("assets/topo-light.svg"); }
+body {
+  background:
+    radial-gradient(900px 520px at 50% -6%, rgba(255, 107, 0, 0.10), transparent 70%),
+    var(--topo),
+    var(--bg);
+  background-attachment: scroll, fixed, scroll;
+  background-size: auto, 1400px 1000px, auto;
+  background-position: 0 0, center top, 0 0;
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(900px 520px at 50% -6%, rgba(217, 85, 0, 0.1), transparent 70%),
+    var(--topo),
+    var(--bg);
+  background-attachment: scroll, fixed, scroll;
+  background-size: auto, 1400px 1000px, auto;
+  background-position: 0 0, center top, 0 0;
+}
+
+/* ---------- Moving background: drifting network (canvas) ---------- */
+body, :root[data-theme="light"] body {
+  background: radial-gradient(900px 520px at 50% -6%, rgba(255, 107, 0, 0.10), transparent 70%);
+  background-attachment: scroll;
+}
+:root[data-theme="light"] body { background: radial-gradient(900px 520px at 50% -6%, rgba(217, 85, 0, 0.10), transparent 70%); }
+.bg-net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .bg-net { opacity: 0.6; } }
