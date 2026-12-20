@@ -515,3 +515,19 @@ const MAP_ZOOM = 19;
   if (!frame || !MAP_QUERY) return;
   frame.src = "https://www.google.com/maps?q=" + encodeURIComponent(MAP_QUERY) + "&z=" + MAP_ZOOM + "&output=embed";
 })();
+
+/* ---- Scroll progress bar ---- */
+(() => {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
