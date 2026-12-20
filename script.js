@@ -303,7 +303,7 @@ document.querySelectorAll("form[data-form-type]").forEach(function (form) {
   function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
   function apply(theme) {
     root.setAttribute("data-theme", theme);
-    if (meta) meta.setAttribute("content", theme === "light" ? "#eef4f9" : "#07111d");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f3" : "#08090B");
     buttons.forEach(function (b) {
       b.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
       b.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
@@ -503,4 +503,15 @@ const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / par
     a.target = "_blank";
     a.rel = "noopener";
   });
+})();
+
+/* ---- Footer map: exact location ----
+   Google Maps me exact jagah par right-click karo, upar wale "19.8xxx, 75.3xxx" number par click karo (copy ho jayega),
+   aur niche MAP_QUERY me paste kar do. */
+const MAP_QUERY = "Computer Science and Engineering Department, Government College of Engineering, Station Road, Osmanpura, Aurangabad 431005";
+const MAP_ZOOM = 19;
+(() => {
+  const frame = document.querySelector("iframe[data-map]");
+  if (!frame || !MAP_QUERY) return;
+  frame.src = "https://www.google.com/maps?q=" + encodeURIComponent(MAP_QUERY) + "&z=" + MAP_ZOOM + "&output=embed";
 })();
