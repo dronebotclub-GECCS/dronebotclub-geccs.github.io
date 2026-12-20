@@ -1024,3 +1024,24 @@ a.pill { cursor: pointer; }
 }
 /* phone: hide the chat button while the Support sheet is open */
 @media (max-width: 760px) { html.drop-open .chat-widget { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* ---------- Collaboration item in the Support us menu (different colour) ---------- */
+.drop-menu a.alt { margin-top: 6px; background: rgba(239, 189, 53, 0.09); border: 1px solid rgba(239, 189, 53, 0.4); }
+.drop-menu a.alt strong { color: var(--gold); }
+.drop-menu a.alt:hover { background: rgba(239, 189, 53, 0.18); }
+.drop-menu a.alt[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: #1a1202; }
+.drop-menu a.alt[aria-current="page"] strong { color: #1a1202; }
+:root[data-theme="light"] .drop-menu a.alt { background: rgba(212, 154, 0, 0.1); border-color: rgba(212, 154, 0, 0.45); }
+:root[data-theme="light"] .drop-menu a.alt strong { color: #a87500; }
+:root[data-theme="light"] .drop-menu a.alt[aria-current="page"] strong { color: #1a1202; }
+.nav-drop.open .drop-menu a:nth-child(4), .nav-drop:hover .drop-menu a:nth-child(4) { animation-delay: 0.15s; }
+
+/* ---------- Vision page ---------- */
+.vision-statement { max-width: 920px; display: grid; gap: 18px; margin-bottom: clamp(40px, 6vw, 80px); }
+.vision-big { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.7rem); line-height: 1.25; }
+.vision-soon { max-width: 640px; margin-inline: auto; text-align: center; display: grid; justify-items: center; gap: 14px; padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 56px); border: 1px solid var(--line); border-radius: 90px / 70px; background: linear-gradient(170deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); }
+.vision-soon h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.vision-soon p:last-child { color: var(--muted); }
+:root[data-theme="light"] .vision-soon { background: linear-gradient(170deg, #fff, rgba(255,255,255,0.6)); }
+@media (max-width: 760px) { .vision-soon { border-radius: 48px; } }
+@media (hover: hover) and (pointer: fine) { .nav-drop:hover > .drop-toggle[aria-current="page"] { background: var(--accent); color: var(--accent-ink); } }
