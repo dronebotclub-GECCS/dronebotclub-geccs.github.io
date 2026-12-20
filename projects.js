@@ -37,7 +37,7 @@ const PROJECTS = [
   },
   {
     title: "Robo Soccer",
-    tag: "Robotics",
+    tag: "Competition",
     status: "Completed",
     summary: "Our team secured 2nd position in a Robo Soccer competition."
   }

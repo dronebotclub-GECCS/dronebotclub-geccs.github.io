@@ -1074,29 +1074,7 @@ a.pill { cursor: pointer; }
   .section { padding-block: 30px; }
 }
 
-/* ---------- Background pattern: dot grid + faint orbit rings ---------- */
-:root { --dot: rgba(255, 107, 0, 0.16); --ring: rgba(255, 107, 0, 0.07); }
-:root[data-theme="light"] { --dot: rgba(23, 25, 28, 0.22); --ring: rgba(23, 25, 28, 0.09); }
-html {
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(var(--dot) 1.2px, transparent 1.6px);
-  background-size: 28px 28px;
-  background-attachment: fixed;
-}
-body {
-  background:
-    radial-gradient(900px 520px at 50% -6%, rgba(255, 107, 0, 0.09), transparent 70%),
-    radial-gradient(circle at 92% 18%, transparent 0 190px, var(--ring) 191px 192px, transparent 193px 290px, var(--ring) 291px 292px, transparent 293px 400px, var(--ring) 401px 402px, transparent 403px),
-    radial-gradient(circle at 4% 78%, transparent 0 140px, var(--ring) 141px 142px, transparent 143px 240px, var(--ring) 241px 242px, transparent 243px),
-    transparent;
-  background-attachment: fixed;
-}
-/* dots fade near the middle so text stays calm */
-html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, var(--bg) 0, transparent 75%); opacity: .55; }
-.band { background-color: rgba(17, 18, 20, 0.72); }
-:root[data-theme="light"] .band { background-color: rgba(228, 237, 245, 0.8); }
+html { background-color: var(--bg); }
 
 /* ---------- Boxy buttons ---------- */
 :root { --btn-r: 8px; }
@@ -1195,3 +1173,13 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
 .soc-ic svg { width: 26px; height: 26px; }
 .footer-brand img { border: 0; padding: 0; box-shadow: none; }
+
+/* footer is always dark: keep the bright green in both themes */
+.site-footer { --green: #AAD037; --green-soft: rgba(170, 208, 55, 0.14); }
+:root[data-theme="light"] .site-footer .soc-ic { background: #AAD037; border-color: #AAD037; color: #0a0f02; }
+:root[data-theme="light"] .site-footer .footer-links a.soc:hover .soc-ic { background: transparent; color: #fff; }
+
+/* footer social circles: same orange as the buttons */
+.site-footer .soc-ic, :root[data-theme="light"] .site-footer .soc-ic { background: var(--primary-btn, #FF6B00); border-color: #FF6B00; color: #1a0a00; box-shadow: 0 8px 18px -8px rgba(255, 107, 0, 0.55); }
+.site-footer .footer-links a.soc:hover .soc-ic, .site-footer .footer-links a.soc:focus-visible .soc-ic,
+:root[data-theme="light"] .site-footer .footer-links a.soc:hover .soc-ic { background: transparent; color: #fff; box-shadow: none; }
