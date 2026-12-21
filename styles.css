@@ -1253,3 +1253,8 @@ body, :root[data-theme="light"] body {
 body, :root[data-theme="light"] body { background: none; }
 body::before, body::after, :root[data-theme="light"] body::before, :root[data-theme="light"] body::after { display: none; }
 .hero::before, .hero::after { background: none !important; }
+
+/* big headings: highlighted words in tech blue (buttons and small accents stay orange) */
+:root { --tech: #56d0ff; }
+:root[data-theme="light"] { --tech: #0a86c4; }
+h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .college h2 span, .vision-big span { color: var(--tech); }
