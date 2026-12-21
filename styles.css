@@ -1269,3 +1269,11 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 /* footer social circles: green again */
 .site-footer .soc-ic, :root[data-theme="light"] .site-footer .soc-ic { background: #AAD037; border-color: #AAD037; color: #0a0f02; box-shadow: 0 8px 18px -8px rgba(170, 208, 55, 0.5); }
 .site-footer .footer-links a.soc:hover .soc-ic, .site-footer .footer-links a.soc:focus-visible .soc-ic, :root[data-theme="light"] .site-footer .footer-links a.soc:hover .soc-ic { background: transparent; color: #fff; box-shadow: none; }
+
+/* map buttons: keep them floating inside the map (the button animation rule had reset their position) */
+.footer-map .map-open { position: absolute; right: 18px; bottom: 46px; top: auto; left: auto; z-index: 3; width: auto; }
+.footer-map .map-chip { position: absolute; left: auto; right: 18px; top: 18px; z-index: 3; }
+@media (max-width: 760px) {
+  .footer-map .map-open { right: 12px; bottom: 40px; }
+  .footer-map .map-chip { right: 12px; top: 12px; }
+}
