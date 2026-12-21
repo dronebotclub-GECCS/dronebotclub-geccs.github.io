@@ -1330,6 +1330,18 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 .hero-scape svg { height: 78%; }
 .ridge { fill: rgba(255, 255, 255, 0.05); } .ridge.r2 { fill: rgba(255, 255, 255, 0.075); } .ridge.r3 { fill: rgba(255, 255, 255, 0.11); }
 
+/* Deep teal-black page background from the supplied reference. */
+:root { --bg: #02090b; --bg-2: #071518; }
+body {
+  background:
+    radial-gradient(ellipse 68% 62% at 100% 4%, rgba(0, 155, 164, 0.2), transparent 70%),
+    radial-gradient(ellipse 70% 72% at 0% 100%, rgba(0, 116, 127, 0.2), transparent 70%),
+    radial-gradient(ellipse 82% 86% at 50% 48%, rgba(0, 0, 0, 0.82), transparent 100%),
+    linear-gradient(135deg, #073439 0%, #06171a 22%, #010608 51%, #041317 78%, #073239 100%);
+  background-attachment: fixed;
+}
+:root[data-theme="light"] body { background: var(--bg); }
+
 
 /* hero: old faint mountains, raised a little higher; no hero drone */
 .hero-scape svg { bottom: 170px; }
@@ -1350,3 +1362,4 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 .sub-hero .hero-lead { margin-left: 0; margin-right: 0; }
 .sub-hero .hero-actions { justify-content: flex-start; }
 .sub-hero .eyebrow { justify-content: flex-start; }
+
