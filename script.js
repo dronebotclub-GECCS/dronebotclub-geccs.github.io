@@ -515,75 +515,19 @@ const MAP_ZOOM = 19;
   update();
 })();
 
-/* ---- Moving background: drifting dots joined by thin lines (reacts to the mouse) ---- */
+
+
+/* ---- Hero drone: propellers always spin; hover (or tap) makes the whole drone spin ---- */
 (() => {
-  const canvas = document.createElement("canvas");
-  canvas.className = "bg-net";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const LINK = 150, MOUSE_R = 190;
-  let w = 0, h = 0, dpr = 1, dots = [], mouse = { x: -9999, y: -9999 }, raf = 0;
-
-  const make = () => {
-    const area = w * h, small = w < 760;
-    const n = Math.max(26, Math.min(small ? 36 : 78, Math.round(area / (small ? 26000 : 20000))));
-    dots = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
-      r: 1.2 + Math.random() * 1.6
-    }));
-  };
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    make();
-  };
-  const light = () => document.documentElement.getAttribute("data-theme") === "light";
-
-  const frame = () => {
-    ctx.clearRect(0, 0, w, h);
-    const rgb = light() ? "217,85,0" : "255,107,0";
-    const dotA = light() ? 0.5 : 0.75, lineA = light() ? 0.22 : 0.32;
-    for (const d of dots) {
-      if (!still) {
-        d.x += d.vx; d.y += d.vy;
-        if (d.x < -10) d.x = w + 10; else if (d.x > w + 10) d.x = -10;
-        if (d.y < -10) d.y = h + 10; else if (d.y > h + 10) d.y = -10;
-        const mx = d.x - mouse.x, my = d.y - mouse.y, md = mx * mx + my * my;
-        if (md < MOUSE_R * MOUSE_R && md > 1) { const f = (1 - Math.sqrt(md) / MOUSE_R) * 0.6; d.x += (mx / Math.sqrt(md)) * f; d.y += (my / Math.sqrt(md)) * f; }
-      }
-    }
-    ctx.lineWidth = 1;
-    for (let i = 0; i < dots.length; i++) {
-      const a = dots[i];
-      for (let j = i + 1; j < dots.length; j++) {
-        const b = dots[j], dx = a.x - b.x, dy = a.y - b.y, dist = dx * dx + dy * dy;
-        if (dist < LINK * LINK) {
-          ctx.strokeStyle = "rgba(" + rgb + "," + (lineA * (1 - Math.sqrt(dist) / LINK)).toFixed(3) + ")";
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      const mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
-      if (md < MOUSE_R) {
-        ctx.strokeStyle = "rgba(" + rgb + "," + (0.5 * (1 - md / MOUSE_R)).toFixed(3) + ")";
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-      }
-      ctx.fillStyle = "rgba(" + rgb + "," + dotA + ")";
-      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
-    }
-    if (!still) raf = requestAnimationFrame(frame);
-  };
-  const start = () => { cancelAnimationFrame(raf); frame(); };
-
-  resize(); start();
-  let t;
-  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { resize(); start(); }, 150); });
-  window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  window.addEventListener("mouseleave", () => { mouse.x = mouse.y = -9999; });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else if (!still) start(); });
+  const stage = document.querySelector(".drone-stage");
+  if (!stage) return;
+  let hovering = false;
+  const spin = stage.querySelector(".drone-spin");
+  const start = () => { hovering = true; stage.classList.add("spinning"); };
+  const stop = () => { hovering = false; };
+  stage.addEventListener("mouseenter", start);
+  stage.addEventListener("mouseleave", stop);
+  stage.addEventListener("click", () => { if (!hovering) { start(); setTimeout(stop, 50); } });
+  // let the current turn finish so the drone never snaps back
+  spin.addEventListener("animationiteration", () => { if (!hovering) stage.classList.remove("spinning"); });
 })();

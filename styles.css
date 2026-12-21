@@ -1277,3 +1277,55 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
   .footer-map .map-open { right: 12px; bottom: 40px; }
   .footer-map .map-chip { right: 12px; top: 12px; }
 }
+
+
+/* ---------- Hero: drone illustration + mountain scene ---------- */
+.bg-net { display: none; }
+.hero-scape { position: absolute; left: 0; right: 0; top: 0; height: min(980px, 118vh); z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.hero-scape svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; min-height: 380px; }
+.ridge { fill: rgba(255, 255, 255, 0.035); }
+.ridge.r2 { fill: rgba(255, 255, 255, 0.05); }
+.ridge.r3 { fill: rgba(255, 255, 255, 0.07); }
+.hero-scape::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at 72% 38%, rgba(255, 140, 42, 0.12), transparent 70%); }
+:root[data-theme="light"] .ridge { fill: rgba(23, 25, 28, 0.045); }
+:root[data-theme="light"] .ridge.r2 { fill: rgba(23, 25, 28, 0.06); }
+:root[data-theme="light"] .ridge.r3 { fill: rgba(23, 25, 28, 0.08); }
+:root[data-theme="light"] .hero-scape::before { background: radial-gradient(60% 55% at 72% 38%, rgba(255, 140, 42, 0.16), transparent 70%); }
+
+.drone-stage { width: min(560px, 100%); justify-self: end; cursor: pointer; position: relative; animation: fadeIn 0.9s var(--ease) both; -webkit-tap-highlight-color: transparent; }
+.drone-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bracket { fill: none; stroke: #FF6B00; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.ring { fill: none; stroke: #FF6B00; stroke-width: 1.2; opacity: 0.45; }
+.ring.sweep { stroke-width: 2.4; opacity: 0.9; stroke-dasharray: 70 1250; animation: sweep 5s linear infinite; }
+@keyframes sweep { to { stroke-dashoffset: -1320; } }
+.arm-edge { fill: none; stroke: #FF6B00; stroke-width: 22; stroke-linecap: round; opacity: 0.8; }
+.arm { fill: none; stroke: url(#carbon); stroke-width: 18; stroke-linecap: round; }
+.body { fill: url(#carbon); stroke: #FF6B00; stroke-width: 2.5; }
+.plate { fill: #0c0d10; stroke: rgba(255, 140, 42, 0.7); stroke-width: 1.5; }
+.plate-line { stroke: #FF8C2A; stroke-width: 2.5; stroke-linecap: round; }
+.cam { fill: #0a0b0d; stroke: #FF8C2A; stroke-width: 3; }
+.cam-dot { fill: #56d0ff; }
+.hub { fill: #15171b; stroke: #FF6B00; stroke-width: 3; }
+.hub-dot { fill: #FF8C2A; }
+.disc { fill: rgba(255, 255, 255, 0.055); stroke: rgba(255, 140, 42, 0.35); stroke-width: 1; stroke-dasharray: 3 7; }
+.blade { fill: rgba(235, 238, 245, 0.9); }
+:root[data-theme="light"] .blade { fill: rgba(40, 44, 52, 0.85); }
+:root[data-theme="light"] .disc { fill: rgba(23, 25, 28, 0.06); }
+.prop { animation: propSpin 0.42s linear infinite; }
+.prop.rev { animation-direction: reverse; }
+@keyframes propSpin { to { transform: rotate(360deg); } }
+.led { animation: ledBlink 1.4s ease-in-out infinite; }
+.led.a { fill: #ff3b3b; } .led.b { fill: #39E58C; animation-delay: 0.35s; } .led.c { fill: #FF8C2A; animation-delay: 0.7s; }
+@keyframes ledBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.drone-float { animation: droneBob 4.5s ease-in-out infinite; }
+@keyframes droneBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.drone-spin { transform-box: view-box; }
+.drone-stage.spinning .drone-spin { animation: droneTurn 2.6s cubic-bezier(.45, .05, .55, .95) infinite; }
+@keyframes droneTurn { to { transform: rotate(360deg); } }
+.drone-stage:hover .bracket { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 107, 0, 0.8)); }
+@media (max-width: 900px) { .drone-stage { justify-self: center; width: min(420px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .prop, .led, .drone-float, .ring.sweep, .drone-stage.spinning .drone-spin { animation: none; } }
+.hero-scape { height: 780px; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.hero-scape svg { height: 78%; }
+.ridge { fill: rgba(255, 255, 255, 0.05); } .ridge.r2 { fill: rgba(255, 255, 255, 0.075); } .ridge.r3 { fill: rgba(255, 255, 255, 0.11); }
