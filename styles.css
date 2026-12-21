@@ -1338,3 +1338,15 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 .hero-scape svg { -webkit-mask-image: linear-gradient(#000 35%, transparent 98%); mask-image: linear-gradient(#000 35%, transparent 98%); }
 .hero-scape svg { -webkit-mask-image: linear-gradient(#000 62%, transparent 100%); mask-image: linear-gradient(#000 62%, transparent 100%); }
 .ridge { fill: rgba(255, 255, 255, 0.05); } .ridge.r2 { fill: rgba(255, 255, 255, 0.075); } .ridge.r3 { fill: rgba(255, 255, 255, 0.105); }
+
+/* hero: text centred (no drone on the right now) */
+.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.hero h1 { margin: 18px auto 0; max-width: 16ch; font-size: clamp(2.5rem, 7vw, 5.6rem); }
+.hero-lead { margin: 22px auto 0; max-width: 620px; }
+.hero-actions { justify-content: center; }
+.hero .eyebrow { justify-content: center; }
+.sub-hero { text-align: left; }
+.sub-hero h1 { margin-left: 0; margin-right: 0; max-width: none; font-size: clamp(2.5rem, 6vw, 5rem); }
+.sub-hero .hero-lead { margin-left: 0; margin-right: 0; }
+.sub-hero .hero-actions { justify-content: flex-start; }
+.sub-hero .eyebrow { justify-content: flex-start; }
