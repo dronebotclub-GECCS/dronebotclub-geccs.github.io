@@ -488,23 +488,6 @@ const POPUP_MESSAGE = "Hi Drone Bot Club, we are interested in sponsorship / par
   });
 })();
 
-// Collaboration page: each "Collaborate with us" button opens WhatsApp with a typed message
-// (uses WHATSAPP_NUMBER above; without it the button falls back to email)
-(function () {
-  const links = document.querySelectorAll("[data-collab]");
-  if (!links.length) return;
-  const n = String(typeof WHATSAPP_NUMBER === "string" ? WHATSAPP_NUMBER : "").replace(/\D/g, "");
-  if (n.length < 10 || n.length > 15) return;
-  links.forEach(function (a) {
-    const kind = (a.dataset.collab || "collaboration").toLowerCase();
-    const article = /^[aeiou]/.test(kind) ? "an" : "a";
-    const text = "Hi Drone Bot Club, we would like to discuss " + article + " " + kind + " with your club. Please get in touch.";
-    a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(text);
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-})();
-
 /* ---- Footer map: exact location ----
    Google Maps me exact jagah par right-click karo, upar wale "19.8xxx, 75.3xxx" number par click karo (copy ho jayega),
    aur niche MAP_QUERY me paste kar do. */

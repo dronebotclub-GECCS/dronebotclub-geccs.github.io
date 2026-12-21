@@ -60,8 +60,7 @@ The achievements shown on Home are taken from the official brochure; no year was
 ## Dark / light theme
 The round sun/moon button in the header switches theme. The choice is remembered per browser (`localStorage`, key `dbc-theme`). Dark is the default. Light colours live in the last block of `styles.css` under `:root[data-theme="light"]`.
 
-## Menu, Projects and Collaboration
-- Menu order: Home, Team (members.html), Projects, Support us (Sponsor / Partnership / Donation), Collaboration.
+## Menu and Projects
+- Menu order: Home, Team (members.html), Projects, Support us (Sponsor / Partnership / Donation).
 - `projects.js` holds the list of projects shown on projects.html. Add a project by copying one block.
-- collaboration.html has Social, Media, Event and Project collaboration. Its buttons open WhatsApp using WHATSAPP_NUMBER in script.js.
 - The college logo is assets/geca-logo.png. The footer map on the Home page is a Google Maps embed (see FOOT_HOME in the build script, or search for "footer-map" in index.html).
