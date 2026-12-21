@@ -521,6 +521,8 @@ const MAP_ZOOM = 19;
 (() => {
   const stage = document.querySelector(".drone-stage");
   if (!stage) return;
+  const svg = stage.querySelector("svg");
+  if (svg && window.matchMedia("(prefers-reduced-motion: reduce)").matches && svg.pauseAnimations) svg.pauseAnimations();
   let hovering = false;
   const spin = stage.querySelector(".drone-spin");
   const start = () => { hovering = true; stage.classList.add("spinning"); };

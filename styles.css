@@ -1296,9 +1296,9 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 .drone-stage { width: min(560px, 100%); justify-self: end; cursor: pointer; position: relative; animation: fadeIn 0.9s var(--ease) both; -webkit-tap-highlight-color: transparent; }
 .drone-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bracket { fill: none; stroke: #FF6B00; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.ring { fill: none; stroke: #FF6B00; stroke-width: 1.2; opacity: 0.45; }
-.ring.sweep { stroke-width: 2.4; opacity: 0.9; stroke-dasharray: 70 1250; animation: sweep 5s linear infinite; }
-@keyframes sweep { to { stroke-dashoffset: -1320; } }
+.hud-ring { fill: none; stroke: #FF6B00; stroke-width: 1.2; opacity: 0.45; }
+.hud-ring.hud-sweep { stroke-width: 2.4; opacity: 0.9; stroke-dasharray: 70 1250; animation: hudSweep 5s linear infinite; }
+@keyframes hudSweep { to { stroke-dashoffset: -1320; } }
 .arm-edge { fill: none; stroke: #FF6B00; stroke-width: 22; stroke-linecap: round; opacity: 0.8; }
 .arm { fill: none; stroke: url(#carbon); stroke-width: 18; stroke-linecap: round; }
 .body { fill: url(#carbon); stroke: #FF6B00; stroke-width: 2.5; }
@@ -1325,7 +1325,16 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 @keyframes droneTurn { to { transform: rotate(360deg); } }
 .drone-stage:hover .bracket { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 107, 0, 0.8)); }
 @media (max-width: 900px) { .drone-stage { justify-self: center; width: min(420px, 100%); } }
-@media (prefers-reduced-motion: reduce) { .prop, .led, .drone-float, .ring.sweep, .drone-stage.spinning .drone-spin { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .prop, .led, .drone-float, .hud-sweep, .drone-stage.spinning .drone-spin { animation: none; } }
 .hero-scape { height: 780px; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .hero-scape svg { height: 78%; }
 .ridge { fill: rgba(255, 255, 255, 0.05); } .ridge.r2 { fill: rgba(255, 255, 255, 0.075); } .ridge.r3 { fill: rgba(255, 255, 255, 0.11); }
+
+
+/* hero: old faint mountains, raised a little higher; no hero drone */
+.hero-scape svg { bottom: 170px; }
+.hero-scape svg { bottom: 230px; }
+.hero-scape { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.hero-scape svg { -webkit-mask-image: linear-gradient(#000 35%, transparent 98%); mask-image: linear-gradient(#000 35%, transparent 98%); }
+.hero-scape svg { -webkit-mask-image: linear-gradient(#000 62%, transparent 100%); mask-image: linear-gradient(#000 62%, transparent 100%); }
+.ridge { fill: rgba(255, 255, 255, 0.05); } .ridge.r2 { fill: rgba(255, 255, 255, 0.075); } .ridge.r3 { fill: rgba(255, 255, 255, 0.105); }
