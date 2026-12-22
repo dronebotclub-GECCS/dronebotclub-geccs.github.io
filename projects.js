@@ -30,9 +30,16 @@ const PROJECTS = [
     title: "NIDAR 2026",
     tag: "Competition",
     status: "Completed",
-    summary: "Our team took student-built drones to the NIDAR national competition.",
-    points: ["Designed, built and tested by club members"],
-    tech: ["UAV", "Autonomous systems"],
+    summary: "A dual-drone disaster-response system for the NIDAR national competition. A surveillance (scout) drone searches the disaster zone, detects people and geotags their location, and a delivery drone then flies to those locations to drop relief payloads. Designed modularly, so each drone can work independently or together.",
+    points: [
+      "Scout drone: wide-area search and real-time mapping to find survivors and assess damage",
+      "Delivery drone: precise payload transport to isolated or high-risk areas",
+      "Jetson Orin Nano runs a Python human-detection model on the live camera feed",
+      "Pixhawk shares GPS, altitude and timestamp over MAVLink; each person gets a unique ID in a CSV log",
+      "Long-range telemetry sends locations to the delivery drone, which navigates in Guided mode",
+      "Mission Planner monitors both drones with live maps, status and flight data"
+    ],
+    tech: ["Raspberry Pi", "Jetson Orin Nano", "Pixhawk", "MAVLink", "Mission Planner", "Computer vision"],
     image: "assets/gallery/nidar-drones-1.jpg"
   },
   {
