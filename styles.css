@@ -1365,3 +1365,9 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
   .site-footer { margin-top: 20px; }
 }
 @media (max-width: 760px) { .sub-hero { padding-top: 92px; } .hero { padding-top: 92px; } .login-wrap { padding-top: 92px; } }
+
+/* header logo: no orange ring, bigger */
+.brand-mark::before { display: none !important; }
+.brand-mark, .brand-mark img { width: 52px; height: 52px; }
+.brand-mark img { object-fit: contain; }
+@media (max-width: 760px) { .brand-mark, .brand-mark img { width: 46px; height: 46px; } }
