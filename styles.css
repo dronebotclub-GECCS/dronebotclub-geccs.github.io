@@ -1371,3 +1371,17 @@ h1 span, h2 span, h3 span, .section-head h2 span, .gallery-head h2 span, .colleg
 .brand-mark, .brand-mark img { width: 52px; height: 52px; }
 .brand-mark img { object-fit: contain; }
 @media (max-width: 760px) { .brand-mark, .brand-mark img { width: 46px; height: 46px; } }
+
+/* ---------- Dark teal-glow background (dark theme) ---------- */
+:root:not([data-theme="light"]) {
+  --bg: #050b0e;
+  background-color: #050b0e;
+  background-image:
+    radial-gradient(900px 600px at 100% -8%, rgba(46, 214, 196, 0.30), transparent 62%),
+    radial-gradient(700px 520px at 92% 38%, rgba(20, 150, 170, 0.16), transparent 65%),
+    radial-gradient(800px 600px at -8% 105%, rgba(12, 110, 130, 0.16), transparent 62%),
+    radial-gradient(600px 400px at 40% -10%, rgba(170, 208, 55, 0.07), transparent 65%),
+    linear-gradient(180deg, #050b0e 0%, #040a0d 100%);
+  background-attachment: fixed;
+}
+:root:not([data-theme="light"]) .site-footer { background: #03080a; }
